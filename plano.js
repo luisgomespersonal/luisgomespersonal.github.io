@@ -23,6 +23,7 @@ export function montar(A, O = {}) {
   if (nome == nome.toUpperCase() || nome == nome.toLowerCase()) nome = nome.toLowerCase().replace(/(^|\s)(\S+)/g, (m, e, w) => e + (/^(de|da|do|das|dos|e)$/.test(w) ? w : w[0].toUpperCase() + w.slice(1)));
 
   // ---------- saúde: decide se as metas em números podem ser geradas
+  if (!(A.doen || []).length && !(A.doen_x || "").trim() || !A.parq) al(2, "Faltam as respostas de saúde. Pergunte ao aluno ou peça para refazer o quiz antes de usar metas.");
   if (idade < 18) al(2, "Menor de 18 anos (responsável: " + (A.resp || "não informado") + "). Metas de calorias só com pediatra ou nutricionista.");
   if (A.grav == "Estou grávida") al(2, "Grávida. Treino só com liberação do obstetra e alimentação com nutricionista.");
   if (A.grav == "Estou amamentando") al(2, "Amamentando. Não fazer corte de calorias sem nutricionista.");

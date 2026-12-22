@@ -29,7 +29,10 @@ input:focus,select:focus,textarea:focus{background:#fff;color:#111;border-color:
 </head>
 <body>
 <main><img class="mk" src="icone.svg" alt="Luis Gomes Personal Trainer"><p class="d" style="font-size:14px">Especialista em Fisiologia Clínica na Reabilitação Física</p>
-<div id="nada" hidden><h1>Revisar plano</h1><p>Abra esta página pelo link que chega no seu e-mail a cada quiz respondido. É ele que traz as respostas do aluno.</p></div>
+<div id="nada" hidden><h1>Abrir plano</h1><p>O link não trouxe as respostas inteiras. Dá para recuperar:</p>
+<p style="margin-top:12px"><b>1.</b> No WhatsApp, segure o dedo na mensagem do aluno e toque em <b>Copiar</b>.<br><b>2.</b> Volte aqui e cole a mensagem inteira no campo abaixo.</p>
+<label for="cola">Mensagem do aluno<textarea id="cola" placeholder="Toque e segure aqui, depois toque em Colar"></textarea></label>
+<button class="b" id="abrir" type="button" style="margin-top:12px">Abrir plano</button><p id="aviso" role="alert" style="margin-top:12px;color:#ffb27a;font-weight:600"></p></div>
 <div id="tudo" hidden>
 <h1 id="nome"></h1><p class="d" id="res"></p>
 <div id="als"></div>
@@ -44,13 +47,19 @@ input:focus,select:focus,textarea:focus{background:#fff;color:#111;border-color:
 <label>Recado para o aluno<small>Aparece na primeira página do PDF</small><textarea id="recado" maxlength="500"></textarea></label>
 </div></main>
 <div class="ft" id="ft" hidden><div><button class="b" id="mandar" disabled>Preparando PDF...</button><div class="s"><a class="b" id="ver" target="_blank">Ver do aluno</a><a class="b" id="ficha" target="_blank">Minha ficha</a><a class="b" id="zap" target="_blank" rel="noopener">Conversa</a></div></div></div>
+<script src="perguntas.js"></script>
 <script type="module">
-import {montar,abre} from "./plano.js";import {pdfAluno,pdfFicha,arquivo} from "./pdf.js";
+import {montar} from "./plano.js";import {pdfAluno,pdfFicha,arquivo} from "./pdf.js";
 const $=i=>document.getElementById(i);let A,O={},p,file,vez=0,t,urls=[];
-try{A=abre(location.hash.slice(1));if(!A.nome||!A.peso)throw 0}catch{A=null}
+let cortado=false;
+const pega=t=>{const r=CURTO.abre(t);if(!r||!r.a||!r.a.nome||!r.a.peso||!r.a.altura||!r.a.idade)return null;cortado=r.cortado;return r.a};
+A=pega(location.hash);
+$("abrir").onclick=()=>{const a=pega($("cola").value);if(!a){$("aviso").textContent=$("cola").value.trim()?"Não achei as respostas nesse texto. Copie a mensagem inteira, até a última letra do link. Se ela veio cortada, peça para o aluno enviar de novo.":"Cole a mensagem primeiro.";return}history.replaceState(null,"","#"+CURTO.faz(a));if(cortado)try{sessionStorage.setItem("cortado","1")}catch{}location.reload()};
+try{if(sessionStorage.getItem("cortado")){cortado=true;sessionStorage.removeItem("cortado")}}catch{}
 if(!A)$("nada").hidden=false;else{$("tudo").hidden=$("ft").hidden=false;
  const mil=x=>Math.round(x).toLocaleString("pt-BR");
  const pinta=()=>{p=montar(A,O);$("nome").textContent=p.nome;$("res").textContent=p.objetivo+". "+p.perfil+". "+p.idade+" anos, "+A.peso+" kg, "+A.altura+" cm.";
+  const falta=Q.filter(q=>!q.opt&&(!q.se||q.se(A))&&!(A[q.id]||[]).length&&!A[q.id+"_x"]).map(q=>q.r);if(cortado||falta.length)p.alertas.unshift({n:1,t:"O link chegou cortado. "+(falta.length?"Faltaram estas respostas, pergunte ao aluno: "+falta.join(", ")+".":"Confira as últimas respostas com o aluno.")});
   $("als").replaceChildren(...p.alertas.map(a=>{const d=document.createElement("div"),b=document.createElement("b");d.className="al"+(a.n==2?" x":"");b.textContent=a.n==2?"Não aplicar metas":"Atenção";d.append(b,a.t);return d}));
   $("nums").hidden=$("so").hidden=$("gl").hidden=p.trava;$("n").replaceChildren(...[...p.fases.map(f=>[mil(f.k),"kcal, "+f.n.toLowerCase()]),[p.prot+" g","proteína"],[p.gord+" g","gordura"],[p.series.replace("cerca de ",""),"séries por músculo"]].map(([a,b])=>{const d=document.createElement("div"),s=document.createElement("strong"),q=document.createElement("span");s.textContent=a;q.textContent=b;d.append(s,q);return d}))};
  const gera=async()=>{const v=++vez;$("mandar").disabled=true;$("mandar").textContent="Preparando PDF...";try{const [a,f]=[await pdfAluno(p),await pdfFicha(p)];if(v!=vez)return;file=new File([a],arquivo(p),{type:"application/pdf"});const g=new File([f],arquivo(p,"ficha"),{type:"application/pdf"});urls.forEach(u=>URL.revokeObjectURL(u));urls=[URL.createObjectURL(file),URL.createObjectURL(g)];$("ver").href=urls[0];$("ficha").href=urls[1];$("mandar").disabled=false;$("mandar").textContent="Enviar PDF para o aluno"}catch(e){if(v==vez)$("mandar").textContent="Erro ao gerar. Recarregue a página."}};
