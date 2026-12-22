@@ -2,7 +2,7 @@
 
 Quiz de avaliação do personal trainer Luis Gomes. Página leve, sem instalação, publicada no GitHub Pages em https://luisgomespersonal.github.io
 
-As respostas não ficam guardadas aqui: vão pelo WhatsApp ou para o e-mail do personal, pelo script `envio.gs`.
+As respostas não ficam guardadas aqui: vão pelo WhatsApp ou para o e-mail do personal, pelo script `envio.gs`. O mesmo script guarda o contato (nome, e-mail, WhatsApp e se aceita contato) em uma planilha do Google do personal.
 
 Para trocar o telefone ou o endereço de envio, edite `WHATS` e `API` no bloco CONFIGURAÇÃO do `index.html`.
 

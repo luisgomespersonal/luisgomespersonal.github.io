@@ -4,7 +4,7 @@ const SEC=["Você","Seu corpo","Seu treino","Sua comida","Sua rotina","Sua saúd
 // t: txt | tel | num | um (escolhe 1) | var (várias) | area ; se: só aparece quando a condição vale
 const Q=[
 {s:0,id:"nome",r:"Nome completo",p:"Qual é o seu nome completo?",t:"txt",ac:"name"},
-{s:0,id:"fone",r:"WhatsApp",p:"Qual é o seu WhatsApp?",d:"Com DDD, para eu te devolver as orientações.",t:"tel"},
+{s:0,id:"fone",r:"WhatsApp",p:"Qual é o seu WhatsApp?",d:"Com DDD, para eu te devolver as orientações. Ao continuar, seu nome, e-mail e WhatsApp ficam com o Luis Gomes.",t:"tel"},
 {s:0,id:"sexo",r:"Sexo",p:"Qual é o seu sexo?",t:"um",o:["Mulher","Homem"]},
 {s:0,id:"idade",r:"Idade",p:"Quantos anos você tem?",t:"num",u:"anos",min:12,max:95},
 {s:0,id:"resp",r:"Responsável",p:"Qual é o nome do seu responsável?",d:"Como você é menor de 18 anos, responda junto com ele.",t:"txt",se:a=>+a.idade<18},
@@ -53,7 +53,10 @@ const Q=[
 // dias reais de treino e de caminhada (a antiga "dias" só dizia quantos)
 {s:2,dep:"onde",id:"treina",r:"Treina musculação",p:"Você treina musculação hoje?",t:"um",o:["Sim","Não"]},
 {s:2,dep:"dias",g2:1,id:"diasT",r:"Dias de treino",p:"Em quais dias você treina musculação?",d:"Marque os dias em que você já costuma treinar.",t:"var",o:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"],se:a=>a.treina=="Sim"},
-{s:2,dep:"dura",g2:1,opt:1,id:"camin",r:"Dias de caminhada",p:"Em quais dias você caminha?",d:"Se você não tem o hábito de caminhar, não marque nada e toque em Continuar.",t:"var",o:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"]}
+{s:2,dep:"dura",g2:1,opt:1,id:"camin",r:"Dias de caminhada",p:"Em quais dias você caminha?",d:"Se você não tem o hábito de caminhar, não marque nada e toque em Continuar.",t:"var",o:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"]},
+// contato (lead): aparece logo no começo
+{s:0,dep:"nome",lead:1,id:"email",r:"E-mail",p:"Qual é o seu melhor e-mail?",t:"mail",ac:"email"},
+{s:0,dep:"fone",lead:1,id:"quer",r:"Aceita contato",p:"Posso te chamar para falar sobre consultoria de treino?",d:"Você recebe suas sugestões do mesmo jeito se marcar não.",t:"um",o:["Sim, pode chamar","Não, só quero as sugestões"]}
 ];
 const VISTAS = a => { const f = q => q.dep ? Q.findIndex(x => x.id == q.dep) + .5 : Q.indexOf(q); return Q.filter(q => !q.velha && (!q.se || q.se(a))).sort((x, y) => f(x) - f(y)) }; // ordem na tela
 const BASICO = (id, v) => id != "almA" || !v || !v.length || (v.some(x => ["Frango", "Carne vermelha (bife)", "Carne moída", "Ovos", "Peixe", "Carne de porco", "Atum ou sardinha em lata", "Proteína de soja ou tofu"].includes(x)) && v.some(x => ["Arroz", "Feijão", "Batata inglesa", "Batata-doce", "Mandioca", "Macarrão", "Cuscuz"].includes(x)));

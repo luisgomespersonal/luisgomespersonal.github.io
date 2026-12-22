@@ -1,6 +1,6 @@
 // Monta os dois PDFs: o do aluno (guia, sem gramas) e a ficha do personal (números, alertas e decisões).
-import { F } from "./alimentos.js?v=13";
-import { tot, qtd } from "./plano.js?v=13";
+import { F } from "./alimentos.js?v=16";
+import { tot, qtd } from "./plano.js?v=16";
 import * as LG from "./logo.js";
 const BK = "#0b0b0c", OR = "#ff7a1a", ORE = "#b34700", INK = "#1b1b1e", DIM = "#5f5f66", LN = "#dcdcdf", SF = "#f4f3f1", W = 595.28, H = 841.89, MX = 40, CW = W - 80;
 const ESP = "Especialista em Fisiologia Clínica na Reabilitação Física";
@@ -115,7 +115,7 @@ export async function pdfAluno(p) {
 
 export async function pdfFicha(p) {
   const A = await prepara(), o = folha(A, p, "Ficha do personal"), { d } = o;
-  o.topo(); o.h1("Ficha do personal: " + p.nome); o.p("Só para você. Não encaminhe ao aluno. WhatsApp: " + p.fone + ".", { c: DIM, z: 10.5 });
+  o.topo(); o.h1("Ficha do personal: " + p.nome); o.p("Só para você. Não encaminhe ao aluno. WhatsApp: " + p.fone + "." + (p.email ? " E-mail: " + p.email + "." : "") + (p.quer ? p.quer[0] == "S" ? " Aceita contato sobre consultoria." : " Não quer contato de venda." : ""), { c: DIM, z: 10.5 });
   if (p.alertas.length) { o.h2("Leia antes de mandar"); p.alertas.forEach(a => { const g = a.n == 2, h = Math.max(28, o.alt(a.t, { z: 10, w: CW - 104, l: 1.35 }) + 14); o.cabe(h + 4); o.r(MX, o.y, CW, h, g ? "#fde4e1" : "#fff0e4", 6); o.t(g ? "Não aplicar" : "Atenção", MX + 11, o.y + 7, { k: "B", z: 10, c: g ? "#a3160a" : ORE }); o.t(a.t, MX + 90, o.y + 7, { z: 10, w: CW - 104, l: 1.35 }); o.y += h + 4 }) } else { o.h2("Sem alertas"); o.p("Nenhuma resposta pede cuidado especial.") }
   o.h2("Resumo"); o.p(p.objetivo + ". " + p.perfil + ". " + p.idade + " anos, " + String(p.peso).replace(".", ",") + " kg, " + p.alt + " cm, IMC " + p.imc.toFixed(1).replace(".", ",") + ".", { k: "B", z: 10.8 });
   o.h2("Treino sugerido"); o.tab([["Item", 1.4], ["Sugestão", 4]], [["Frequência", p.dias + (p.dias == 1 ? " treino" : " treinos") + " por semana: " + p.diasTxt + ". " + p.formato], ["Cada músculo", p.freq + " vezes por semana"], ["Volume", p.series + " séries por músculo na semana" + (p.n2 <= 1 ? ". Comece com 5 e suba aos poucos" : "")], ["Por sessão", "Até cerca de " + p.cab + " séries"], ["Local", p.local || "-"], ["Caminhadas", p.camNova ? p.diasCam : p.caminhadas ? p.caminhadas + " de 30 minutos" : "Definir após liberação"]]);
