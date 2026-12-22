@@ -5,7 +5,8 @@ export async function iniciar(box, marca) {
   const r = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
-  box.append(r.domElement);
+  box.querySelector(".luz").after(r.domElement);
+  const g0 = { x: 0, y: 0 };
   const s = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 60);
   // estúdio: painéis de luz que aparecem refletidos no metal
   const st = new T.Scene(), pn = (c, k, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); st.add(m) };
@@ -28,7 +29,7 @@ export async function iniciar(box, marca) {
   // nome gravado em círculo na borda da anilha
   try { await document.fonts.load('800 100px "Saira Condensed"') } catch {}
   const cv = document.createElement("canvas"); cv.width = cv.height = 1024; const c = cv.getContext("2d");
-  c.translate(512, 512); c.fillStyle = "#fff"; c.font = '800 92px "Saira Condensed","Arial Narrow",sans-serif'; c.textAlign = "center"; c.textBaseline = "middle";
+  c.translate(512, 512); c.fillStyle = "#fff"; c.font = '800 84px "Saira Condensed","Arial Narrow",sans-serif'; c.textAlign = "center"; c.textBaseline = "middle";
   const arco = (t, a0) => { const L = 7, w = [...t].map(x => c.measureText(x).width + L), tot = w.reduce((a, b) => a + b); let a = a0 - tot / 2 / 438; [...t].forEach((x, i) => { a += w[i] / 2 / 438; c.save(); c.rotate(a); c.fillText(x, 0, -438); c.restore(); a += w[i] / 2 / 438 }) };
   arco(marca, 0); arco(marca, Math.PI);
   const tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8;
@@ -42,8 +43,10 @@ export async function iniciar(box, marca) {
     presilha.position.z = .34 + (1 - eo(cl((t - 1.1) / .7))) * 9;
     vg += (.25 - vg) * dt * 1.5; if (!calm) giro -= vg * dt; if (px === null) { vy *= .94; yaw += vy; yaw *= .985 }
     g.rotation.y = -.62 + yaw + (calm ? 0 : Math.sin(t * .5) * .07); g.rotation.x = .16;
-    const d = Math.max(7.6, 6.6 / Math.min(1, cam.aspect) * .98), z = sai ? cl((n - sai) / 520) : 0, e = z * z * z;
-    cam.position.set(0, 0, d * (1 - e) + 1.2 * e); cam.lookAt(0, 0, 0); g.rotation.y *= 1 - e; g.rotation.x *= 1 - e; g.position.z = -.0;
+    const d = Math.max(7.6, 6.6 / Math.min(1, cam.aspect) * .98), hh = Math.tan(16 * Math.PI / 180) * d, hw = hh * cam.aspect, z = sai ? cl((n - sai) / 520) : 0, e = z * z * z;
+    // barra menor, atrás e à direita da foto
+    const es = Math.min(hh * .5, hw * .42) / 1.75; g.scale.setScalar(es); g0.x = Math.min(hw * .56, hw - 1.9 * es); g0.y = hh * .3; g.position.set(g0.x, g0.y, 0);
+    cam.position.set(g0.x * e, g0.y * e, d * (1 - e) + 1.2 * es * e); cam.lookAt(g0.x * e, g0.y * e, 0); g.rotation.y *= 1 - e; g.rotation.x *= 1 - e;
     r.render(s, cam) }
   const loop = n => { raf = 0; if (!on || document.hidden) return; quadro(n); if (!calm) raf = requestAnimationFrame(loop) };
   const vai = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop) } };
@@ -52,5 +55,5 @@ export async function iniciar(box, marca) {
   box.addEventListener("pointermove", e => { if (px === null) return; vy = (e.clientX - px) * .006; yaw = Math.max(-1.1, Math.min(1.5, yaw + vy)); px = e.clientX; if (calm) vai() });
   for (const x of ["pointerup", "pointercancel"]) box.addEventListener(x, () => px = null);
   vai();
-  return { para() { on = false }, mostra(alvo) { alvo.append(box); on = true; sai = 0; yaw = 0; t0 = performance.now(); vg = 6; vai() }, entra() { if (calm) return 0; sai = performance.now(); vg = 9; return 520 } }
+  return { para() { on = false }, mostra() { on = true; sai = 0; yaw = 0; t0 = performance.now(); vg = 6; vai() }, entra() { if (calm) return 0; sai = performance.now(); vg = 9; return 520 } }
 }
