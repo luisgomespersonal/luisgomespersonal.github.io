@@ -230,7 +230,13 @@ const segue=e=>{const c=pc.getBoundingClientRect(),l=v=>Math.max(-1,Math.min(1,v
 addEventListener("pointermove",e=>{if(pc.offsetParent)segue(e)},{passive:true});
 pc.addEventListener("pointerdown",e=>{segue(e);const c=pc.getBoundingClientRect(),o=document.createElement("i");o.className="imp";o.style.left=e.clientX-c.left+"px";o.style.top=e.clientY-c.top+"px";pc.append(o);setTimeout(()=>o.remove(),800)});
 // a barra 3D carrega depois que a página já está pronta para uso
-const liga=()=>import("./barra.js").then(m=>m.iniciar($("palco"),"LUIS GOMES PERSONAL TRAINER")).then(c=>{cena=c;$("palco").querySelector(".disco")?.remove();if($("capa").hidden)c.para()}).catch(()=>{$("palco").querySelector("canvas")?.remove();$("palco").classList.add("sem3d")});
+// se falhar (internet lenta, celular sem memória), mostra a anilha simples e tenta a 3D de novo
+let vezes=0,ligando=false;
+const liga=()=>{if(cena||ligando||vezes>4)return;ligando=true;const n=vezes++;import("./barra.js?v=14"+(n?"&r="+n:"")).then(m=>m.iniciar(pc,"LUIS GOMES PERSONAL TRAINER",n)).then(c=>{cena=c;pc.classList.remove("sem3d");if($("capa").hidden&&!ok)c.para()}).catch(()=>{pc.querySelectorAll("canvas").forEach(c=>c.remove());pc.classList.add("sem3d");setTimeout(liga,1500*(n+1))}).finally(()=>ligando=false)};
+pc.addEventListener("caiu",()=>{cena=null;pc.querySelectorAll("canvas").forEach(c=>c.remove());pc.classList.add("sem3d");setTimeout(liga,1200)});
+addEventListener("online",liga);document.addEventListener("visibilitychange",()=>{if(!document.hidden)liga()});
+// na anilha simples, arrastar também gira
+let gx=null;pc.addEventListener("pointerdown",e=>gx=e.clientX);addEventListener("pointermove",e=>{if(gx===null||!pc.classList.contains("sem3d"))return;const a=pc.querySelector(".disco").getAnimations()[0];if(a){a.currentTime=Math.max(0,(+a.currentTime||0)+14000*20+(e.clientX-gx)*40)}gx=e.clientX});for(const x of["pointerup","pointercancel"])addEventListener(x,()=>gx=null);
 if(document.readyState=="complete")liga();else addEventListener("load",liga)
 }
 </script>

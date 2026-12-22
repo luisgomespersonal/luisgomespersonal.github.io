@@ -1,9 +1,9 @@
 // Barra 3D da abertura e da tela final. Sem isto o quiz funciona igual.
-import * as T from "./three.js";
-export async function iniciar(box, marca) {
+import * as T from "./three.js?v=14";
+export async function iniciar(box, marca, n = 0) {
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const r = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const r = new T.WebGLRenderer({ antialias: !n, alpha: true, powerPreference: n ? "default" : "low-power" }); // nas novas tentativas pede menos do aparelho
+  r.setPixelRatio(Math.min(devicePixelRatio, n ? 1.5 : 2));
   r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.15;
   box.querySelector(".luz").after(r.domElement);
   const g0 = { x: 0, y: 0 };
@@ -54,6 +54,8 @@ export async function iniciar(box, marca) {
   box.addEventListener("pointerdown", e => { px = e.clientX; box.setPointerCapture(e.pointerId); vg = 2.5 });
   box.addEventListener("pointermove", e => { if (px === null) return; vy = (e.clientX - px) * .006; yaw = Math.max(-1.1, Math.min(1.5, yaw + vy)); px = e.clientX; if (calm) vai() });
   for (const x of ["pointerup", "pointercancel"]) box.addEventListener(x, () => px = null);
+  // o iPhone às vezes desliga o 3D para poupar memória: avisa a página, que monta de novo
+  r.domElement.addEventListener("webglcontextlost", () => { on = false; box.dispatchEvent(new Event("caiu")) });
   vai();
   return { para() { on = false }, mostra() { on = true; sai = 0; yaw = 0; t0 = performance.now(); vg = 6; vai() }, entra() { if (calm) return 0; sai = performance.now(); vg = 9; return 520 } }
 }
