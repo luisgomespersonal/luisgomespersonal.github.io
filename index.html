@@ -230,17 +230,27 @@ const zap=()=>"https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto());
 function conf(){
  prog(L().length);
  $("q").innerHTML='<h2>Confira e finalize</h2><p class="d">Toque em uma resposta para mudar.</p><div style="margin-top:18px">'+L().map((q,i)=>'<button type="button" class="r" data-i="'+i+'"><span>'+q.r+"</span><span>"+esc(val(q)||"-")+"</span></button>").join("")+'</div><label class="ck"><input type="checkbox" id="ck"><span>Autorizo o Luis Gomes a usar estas respostas, inclusive as de saúde, só para montar as minhas orientações de treino e alimentação. O envio passa pelo serviço de e-mail FormSubmit. Sei que o guia alimentar é uma orientação geral e não substitui nutricionista ou médico.</span></label><input id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px"><p class="er" id="er" role="alert"></p><div class="ft fx"><div><button class="b" id="env" type="button">Finalizar quiz</button></div></div>';
- foco();$("q").querySelectorAll(".r").forEach(b=>b.onclick=()=>{if(sending)return;at=+b.dataset.i;rev=true;show()});
+ mods().then(([,f])=>f.prepara()).catch(()=>{});foco();$("q").querySelectorAll(".r").forEach(b=>b.onclick=()=>{if(sending)return;at=+b.dataset.i;rev=true;show()});
  $("ck").onchange=()=>$("er").textContent="";$("env").onclick=enviar}
+// o plano é montado aqui, no aparelho da pessoa, e vai só para o e-mail: ela não vê nada disso
+const mods=()=>Promise.all([import("./plano.js"),import("./pdf.js")]);
+const espera=(p,ms)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error("tempo")),ms))]);
+async function manda(body,h,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{Accept:"application/json",...h},body,signal:c.signal}),j=await r.json();window.__resposta=j;if(!r.ok||String(j.success)!="true")throw Error(j.message||"recusado")}finally{clearTimeout(t)}}
 async function enviar(){
  if(sending)return;if(!$("ck").checked){$("er").textContent="Marque a autorização para finalizar.";$("ck").focus();return}
  if($("hp").value)return;
- sending=true;$("env").disabled=true;$("env").textContent="Enviando...";$("er").textContent="";
- const d={_subject:"Nova avaliação: "+A.nome.trim(),_template:"table"};linhas().forEach(([a,b])=>d[a]=b);d["Autorizou o uso dos dados"]="Sim";
- const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
- try{const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d),signal:c.signal});const j=await r.json();window.__resposta=j;if(!r.ok||String(j.success)!="true")throw 0;ok=true;show()}
+ sending=true;$("env").disabled=true;$("env").textContent="Finalizando...";$("er").textContent="";
+ const d=[["_subject","Nova avaliação: "+A.nome.trim()],["_template","table"]];let arq=[];
+ try{const [m,f]=await espera(mods(),15000),p=m.montar(A),av=p.alertas.map(a=>(a.n==2?"NÃO APLICAR METAS: ":"Atenção: ")+a.t);
+  d.push(["Revisar plano (abra este link)",new URL("revisar.html",location.href.split("#")[0]).href+"#"+m.empacota(A)],["Alertas",av.join(" | ")||"Nenhum"]);
+  arq=await espera(Promise.all([f.pdfAluno(p),f.pdfFicha(p)]).then(b=>b.map((x,i)=>new File([x],f.arquivo(p,i?"ficha":"aluno"),{type:"application/pdf"}))),20000)}catch(e){console.warn("PDF",e)}
+ d.push(...linhas(),["Autorizou o uso dos dados","Sim"]);
+ try{
+  try{if(!arq.length)throw 0;const q=new FormData;d.forEach(([a,b])=>q.append(a,b));q.append("attachment",arq[0]);q.append("attachment2",arq[1]);await manda(q,{},45000)}
+  catch(e){if(e?.name=="AbortError")throw e;await manda(JSON.stringify(Object.fromEntries(d)),{"Content-Type":"application/json"},20000)}
+  ok=true;show()}
  catch{$("er").textContent="O envio falhou, mas suas respostas não se perderam. Toque no botão para mandar pelo WhatsApp.";const w=document.createElement("a");w.className="b";w.href=zap();w.target="_blank";w.rel="noopener";w.textContent="Enviar pelo WhatsApp";$("env").replaceWith(w)}
- finally{clearTimeout(t);sending=false}}
+ finally{sending=false}}
 function fim(){
  $("q").innerHTML='<div id="pf"></div><h2 style="font-size:46px">Obrigado, '+esc(A.nome.trim().split(/\s+/)[0])+'!</h2><p style="margin-top:14px;font-size:20px;font-weight:600">Quiz enviado para Luis Henrique Gomes.</p><p class="d" style="margin-top:8px">Ele vai analisar suas respostas e falar com você.</p>'+(A.parq=="Sim"||A.grav=="Estou grávida"?'<p style="margin-top:14px;color:#ffb27a;font-weight:600">Pelo que você respondeu, converse com um médico antes de começar a treinar.</p>':"");
  $("pf").style.cssText="height:42svh;display:flex";$("pf").append($("palco"));cena?.mostra();foco();try{sessionStorage.removeItem(K)}catch{}}

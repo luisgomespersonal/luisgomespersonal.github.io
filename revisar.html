@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Revisar plano | Luis Gomes Personal Trainer</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="icone.svg">
+<style>
+@font-face{font-family:"Saira Condensed";font-weight:800;src:url(s800.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#1a1a1d;--line:#34343a;--ink:#f6f4f1;--dim:#b3afa9;--or:#ff7a1a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:22px 20px 190px}
+h1,h2,.b{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05}
+h1{font-size:40px;margin:14px 0 4px;color:var(--or);overflow-wrap:anywhere}h2{font-size:25px;margin:30px 0 10px}
+p{margin:0}.d{color:var(--dim)}.mk{height:38px}
+.al{border-radius:12px;padding:12px 14px;margin-top:8px;background:#33200f}.al b{display:block;color:#ffb27a}.al.x{background:#3d1512}.al.x b{color:#ff9d92}
+.n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.n div{background:var(--card);border-radius:12px;padding:12px}.n strong{display:block;font:800 25px/1.1 "Saira Condensed",sans-serif;color:var(--or)}.n span{font-size:14px;color:var(--dim)}
+label{display:block;margin-top:14px;font-weight:600}label small{font-weight:400;color:var(--dim);display:block}
+input,select,textarea{width:100%;margin-top:6px;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px;min-height:50px}
+input:focus,select:focus,textarea:focus{background:#fff;color:#111;border-color:var(--or);outline:none}textarea{min-height:96px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+.ft{position:fixed;inset:auto 0 0;background:#0b0b0cf2;border-top:1px solid var(--line);padding:12px 20px max(14px,env(safe-area-inset-bottom))}.ft>div{max-width:600px;margin:0 auto;display:grid;gap:8px}
+.b{border:0;border-radius:12px;background:var(--or);color:#1b0d02;font-size:21px;padding:15px;width:100%;text-align:center;text-decoration:none;cursor:pointer}.b:disabled{background:#4a3320;color:#cbb7a6}
+.s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.s .b{background:var(--card);color:var(--ink);font-size:17px;padding:12px 4px;box-shadow:inset 0 0 0 2px var(--line)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main><img class="mk" src="icone.svg" alt="Luis Gomes Personal Trainer">
+<div id="nada" hidden><h1>Revisar plano</h1><p>Abra esta página pelo link que chega no seu e-mail a cada quiz respondido. É ele que traz as respostas do aluno.</p></div>
+<div id="tudo" hidden>
+<h1 id="nome"></h1><p class="d" id="res"></p>
+<div id="als"></div>
+<div id="nums"><h2>Números (só para você)</h2><div class="n" id="n"></div></div>
+<h2>Ajustar</h2><p class="d">Os PDFs mudam sozinhos conforme você altera.</p>
+<label>Objetivo<select id="objetivo"><option>Reduzir gordura</option><option>Ganhar massa muscular</option><option value="Os dois: reduzir gordura e ganhar massa">Os dois</option><option>Saúde e disposição</option></select></label>
+<div class="g"><label>Treinos por semana<select id="dias"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Refeições por dia<select id="refs"><option>3</option><option>4</option><option>5</option></select></label></div>
+<div class="g" id="so"><label>Manutenção (kcal)<input id="manut" inputmode="numeric"></label><label>Ajuste final (%)<select id="aj"><option>-10</option><option>-5</option><option>0</option><option>5</option><option>10</option></select></label></div>
+<label>Tirar alimentos<small>Exemplo: peixe, banana</small><input id="tirar"></label>
+<label>Recado para o aluno<small>Aparece na primeira página do PDF</small><textarea id="recado" maxlength="500"></textarea></label>
+</div></main>
+<div class="ft" id="ft" hidden><div><button class="b" id="mandar" disabled>Preparando PDF...</button><div class="s"><a class="b" id="ver" target="_blank">Ver do aluno</a><a class="b" id="ficha" target="_blank">Minha ficha</a><a class="b" id="zap" target="_blank" rel="noopener">Conversa</a></div></div></div>
+<script type="module">
+import {montar,abre} from "./plano.js";import {pdfAluno,pdfFicha,arquivo} from "./pdf.js";
+const $=i=>document.getElementById(i);let A,O={},p,file,vez=0,t,urls=[];
+try{A=abre(location.hash.slice(1));if(!A.nome||!A.peso)throw 0}catch{A=null}
+if(!A)$("nada").hidden=false;else{$("tudo").hidden=$("ft").hidden=false;
+ const mil=x=>Math.round(x).toLocaleString("pt-BR");
+ const pinta=()=>{p=montar(A,O);$("nome").textContent=p.nome;$("res").textContent=p.objetivo+". "+p.perfil+". "+p.idade+" anos, "+A.peso+" kg, "+A.altura+" cm.";
+  $("als").replaceChildren(...p.alertas.map(a=>{const d=document.createElement("div"),b=document.createElement("b");d.className="al"+(a.n==2?" x":"");b.textContent=a.n==2?"Não aplicar metas":"Atenção";d.append(b,a.t);return d}));
+  $("nums").hidden=$("so").hidden=p.trava;$("n").replaceChildren(...[...p.fases.map(f=>[mil(f.k),"kcal, "+f.n.toLowerCase()]),[p.prot+" g","proteína"],[p.gord+" g","gordura"],[p.series.replace("cerca de ",""),"séries por músculo"]].map(([a,b])=>{const d=document.createElement("div"),s=document.createElement("strong"),q=document.createElement("span");s.textContent=a;q.textContent=b;d.append(s,q);return d}))};
+ const gera=async()=>{const v=++vez;$("mandar").disabled=true;$("mandar").textContent="Preparando PDF...";try{const [a,f]=[await pdfAluno(p),await pdfFicha(p)];if(v!=vez)return;file=new File([a],arquivo(p),{type:"application/pdf"});const g=new File([f],arquivo(p,"ficha"),{type:"application/pdf"});urls.forEach(u=>URL.revokeObjectURL(u));urls=[URL.createObjectURL(file),URL.createObjectURL(g)];$("ver").href=urls[0];$("ficha").href=urls[1];$("mandar").disabled=false;$("mandar").textContent="Enviar PDF para o aluno"}catch(e){if(v==vez)$("mandar").textContent="Erro ao gerar. Recarregue a página."}};
+ pinta();$("objetivo").value=p.obj;$("dias").value=p.dias;$("refs").value=p.refs;$("manut").value=p.manut;$("aj").value=p.aj[1];
+ let n=String(A.fone||"").replace(/\D/g,"");if(n.length<12)n="55"+n;$("zap").href="https://wa.me/"+n+"?text="+encodeURIComponent("Oi, "+p.primeiro+"! Aqui é o Luis Gomes, personal. Seu planejamento de treino e alimentação está pronto.");
+ const muda=e=>{const i=e.target.id,v=e.target.value.trim();if(i=="objetivo"){O.objetivo=v;delete O.aj}else if(i=="aj")O.aj=+v;else if(i=="manut"){const k=+v.replace(/\D/g,"");if(k>=1000&&k<=6000)O.manut=k;else delete O.manut}else if(i=="dias"||i=="refs"){O[i]=+v}else O[i]=v;pinta();if(i=="objetivo"||i=="dias"){$("aj").value=p.aj[1];if(!O.manut)$("manut").value=p.manut}$("mandar").disabled=true;clearTimeout(t);t=setTimeout(gera,450)};
+ $("tudo").addEventListener("input",muda);gera();
+ $("mandar").onclick=async()=>{if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch{}}else{const a=document.createElement("a");a.href=urls[0];a.download=file.name;a.click()}}}
+addEventListener("hashchange",()=>location.reload());
+</script>
+</body>
+</html>
