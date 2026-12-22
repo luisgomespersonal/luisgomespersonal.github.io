@@ -36,7 +36,7 @@ function capa(o, A, p, l1, l2, ym) {
   const { d } = o, h = 356; o.r(0, 0, W, h, BK); o.r(0, h, W, 4, OR);
   d.addImage("data:image/jpeg;base64," + A.foto, "JPEG", W - 262, h - 246, 236, 236, "foto", "FAST");
   const w = o.logo(LG.L, MX, 34, 50); o.logo(LG.N, MX + w + 14, 38, 42); o.t(ESP, MX, 92, { k: "B", z: 9.6, c: "#ffb27a", w: 400 });
-  let y = 122; y += o.t(l1, MX, y, { k: "T", z: 25, c: "#ffffff", w: 330, l: 1.06 }) + 12;
+  let y = 122; y += o.t(l1, MX, y, { k: "T", z: 23, c: "#ffffff", w: 300, l: 1.06 }) + 12;
   let z = 50, r; for (; z > 24; z -= 2) { o.f("T", z); r = d.splitTextToSize(limpa(p.nome), 296); if (r.length * z * .98 < h - y - 52 && r.every(q => d.getTextWidth(q) <= 298)) break }
   o.t(p.nome, MX, y, { k: "T", z, c: OR, w: 298, l: .98 }); o.t(l2, MX, h - 32, { z: 10.5, c: "#c9c6c1", w: 300 }); o.y = h + 24 }
 
@@ -47,8 +47,8 @@ function prato(o, p, x, y, r) { // prato dividido
 const fra = v => v >= 48 ? "metade do prato" : v >= 37 ? "pouco mais de um terço" : v >= 31 ? "um terço do prato" : v >= 28 ? "quase um terço" : "um quarto do prato";
 
 export async function pdfAluno(p) {
-  const A = await prepara(), o = folha(A, p, "Planejamento de treino e alimentar"), { d } = o;
-  capa(o, A, p, "PLANEJAMENTO DE TREINO E ALIMENTAR", "Treinos da semana e guia alimentar");
+  const A = await prepara(), o = folha(A, p, "Orientação de treino e direcionamento alimentar"), { d } = o;
+  capa(o, A, p, "ORIENTAÇÃO DE TREINO E DIRECIONAMENTO ALIMENTAR", "Semana de treinos e referência alimentar");
   // objetivo
   o.t("Seu objetivo", MX, o.y, { z: 10, c: DIM }); o.y += 15; o.y += o.t(p.objetivo, MX, o.y, { k: "T", z: 25, l: 1.05 }) + 6;
   o.y += o.t("Como você se vê hoje: " + mi(p.perfil) + (p.localizada.length ? " (" + p.localizada.join(", ").toLowerCase() + ")" : "") + ".", MX, o.y, { z: 10.5, c: DIM }) + 10;
@@ -84,20 +84,20 @@ export async function pdfAluno(p) {
   const ou = l => l.join(" ou ");
   o.nova();
   if (p.gramas) {
-    o.h1("Seu plano alimentar de referência"); o.p("Calculado pelo seu peso, altura, idade, sexo, rotina e objetivo. É um guia do que comer mais ou menos em cada refeição, não uma obrigação.", { c: DIM, z: 10.5 }); o.y += 4;
+    o.h1("Seu direcionamento alimentar"); o.p("Calculado pelo seu peso, altura, idade, sexo, rotina e objetivo. É uma referência do que comer mais ou menos em cada refeição. Não é dieta nem obrigação.", { c: DIM, z: 10.5 }); o.y += 4;
     const t0 = p.cardapio.map(c => c.tot[0]), md = m => t0.reduce((a, t) => a + t[m], 0) / t0.length, tq = [[mil(Math.round(md("k") / 10) * 10), "calorias por dia"], [Math.round(md("p")) + " g", "proteína"], [Math.round(md("c")) + " g", "carboidrato"], [Math.round(md("f")) + " g", "gordura"]], qq = (CW - 30) / 4; tq.forEach(([a, b], i) => { const x = MX + i * (qq + 10); o.r(x, o.y, qq, 50, BK, 7); o.t(a, x + 11, o.y + 8, { k: "T", z: 20, c: OR }); o.t(b, x + 11, o.y + 32, { z: 8.8, c: "#ffffff" }) }); o.y += 58;
     p.cardapio.forEach((c, ci) => {
-      o.h2(p.Npos == 1 ? "Seu cardápio de todo dia" : "Cardápio " + "ABC"[ci], 130); if (ci == 0) o.p((p.Npos > 1 ? "Alterne os cardápios durante a semana. " : "") + "Quantidades das semanas 1 e 2. Pese o alimento pronto.", { c: DIM, z: 9.6 });
+      o.h2(p.Npos == 1 ? "Sugestão para o dia a dia" : "Sugestão " + "ABC"[ci], 130); if (ci == 0) o.p((p.Npos > 1 ? "Alterne as sugestões durante a semana. " : "") + "Quantidades das semanas 1 e 2. Pese o alimento pronto.", { c: DIM, z: 9.6 });
       o.cabe(60); o.r(MX, o.y, CW, 19, BK, 4); o.t("Refeição", MX + 10, o.y + 5, { k: "B", z: 8.8, c: "#ffffff" }); o.t("O que comer", MX + 103, o.y + 5, { k: "B", z: 8.8, c: "#ffffff" }); o.t("Se não tiver, troque por", MX + 299, o.y + 5, { k: "B", z: 8.8, c: OR }); o.y += 23;
       p.slots.forEach(s => { const it = c.ref[0][s], L = it.map(([k, g]) => VD.includes(k) ? [M(nome(k)) + ": à vontade", "qualquer verdura que tiver"] : [k == "ovo" ? uni(k, g) : M(nome(k)) + ": " + med(k, g), ou(p.trocar(k, g, s).slice(0, 2).map(cada))]).sort((a, b) => /vontade/.test(a[0]) - /vontade/.test(b[0]));
         const wA = 184, wB = CW - 299 - 10, hs = L.map(([a, b]) => Math.max(o.alt(a, { k: "B", z: 9.8, w: wA, l: 1.3 }), b ? o.alt(b, { z: 9.3, w: wB, l: 1.3 }) : 0) + 6), h = Math.max(42, hs.reduce((a, b) => a + b, 0) + 10); o.cabe(h + 5); o.r(MX, o.y, CW, h, SF, 6); o.r(MX, o.y, 92, h, BK, 6); o.t(p.H[s], MX + 10, o.y + 8, { k: "T", z: 15, c: OR }); o.t(p.NM[s], MX + 10, o.y + 25, { z: 8.4, c: "#ffffff", w: 84 }); let y = o.y + 8; L.forEach(([a, b], i) => { o.t(a, MX + 103, y, { k: "B", z: 9.8, w: wA, l: 1.3 }); if (b) o.t(b, MX + 299, y + .5, { z: 9.3, w: wB, l: 1.3, c: DIM }); y += hs[i]; if (i < L.length - 1) o.li(MX + 103, y - 3.5, MX + CW - 10, y - 3.5, "#e2e0dd", .5) }); o.y += h + 5 }) });
-    const muda = p.fases.some(f => f.k != p.fases[0].k); if (muda) { o.h2(p.rumo == "ganhar" ? "Quando aumentar a comida" : "Quando diminuir a comida", 62 + p.Npos * 2 * 26); o.p("Só o carboidrato principal do almoço e do jantar muda. O resto continua igual.", { c: DIM }); const linhas = p.cardapio.flatMap((c, ci) => ["alm", "jan"].map(s => { const ks = [...new Set(c.ref.flatMap(m => m[s].map(x => x[0])))].filter(k => new Set(c.ref.map(m => (m[s].find(x => x[0] == k) || [0, 0])[1])).size > 1); return ks.length ? [(p.Npos > 1 ? "Cardápio " + "ABC"[ci] + ", " : "") + (p.Npos > 1 ? mi(p.NM[s]) : p.NM[s]), ...c.ref.map(m => ks.map(k => { const x = m[s].find(x => x[0] == k); return x ? nome(k) + " " + x[1] + " g" : "" }).filter(Boolean).join(" e "))] : null }).filter(Boolean)); o.tab([["Refeição", 1.7], ["Semanas 1 e 2", 1.5], ["Semanas 3 e 4", 1.5], ["Semana 5 em diante", 1.5]], linhas, { z: 9.4 }) }
+    const muda = p.fases.some(f => f.k != p.fases[0].k); if (muda) { o.h2(p.rumo == "ganhar" ? "Quando aumentar a comida" : "Quando diminuir a comida", 62 + p.Npos * 2 * 26); o.p("Só o carboidrato principal do almoço e do jantar muda. O resto continua igual.", { c: DIM }); const linhas = p.cardapio.flatMap((c, ci) => ["alm", "jan"].map(s => { const ks = [...new Set(c.ref.flatMap(m => m[s].map(x => x[0])))].filter(k => new Set(c.ref.map(m => (m[s].find(x => x[0] == k) || [0, 0])[1])).size > 1); return ks.length ? [(p.Npos > 1 ? "Sugestão " + "ABC"[ci] + ", " : "") + (p.Npos > 1 ? mi(p.NM[s]) : p.NM[s]), ...c.ref.map(m => ks.map(k => { const x = m[s].find(x => x[0] == k); return x ? nome(k) + " " + x[1] + " g" : "" }).filter(Boolean).join(" e "))] : null }).filter(Boolean)); o.tab([["Refeição", 1.7], ["Semanas 1 e 2", 1.5], ["Semanas 3 e 4", 1.5], ["Semana 5 em diante", 1.5]], linhas, { z: 9.4 }) }
     o.h2("Tabela de trocas", 150); o.p("Em cada linha, uma opção vale pela outra. Troque sem medo de sair do plano.", { c: DIM }); o.tab([["Grupo", 1.5], ["Tudo isto se equivale", 5]], p.porcoes.map(([n, l]) => [n, l.map(curta).join("  =  ")]), { z: 9.6 }); o.p("As medidas caseiras são aproximadas. Um bife ou filé conta 100 g já pronto.", { z: 9.4, c: DIM }); if (p.dica) o.p(p.dica); p.extra.forEach(e => o.p(e));
   } else {
-  o.h1("Seu guia alimentar"); o.p("Orientação geral para o seu objetivo, com os alimentos que você marcou. Quantidades exatas são assunto para nutricionista.", { c: DIM, z: 10.5 });
+  o.h1("Seu direcionamento alimentar"); o.p("Orientação geral para o seu objetivo, com os alimentos que você marcou. Quantidades exatas são assunto para nutricionista.", { c: DIM, z: 10.5 });
   { const y0 = o.y + 8, lg = prato(o, p, MX + 88, y0 + 84, 74); o.t("Monte assim o almoço e o jantar", MX + 206, y0 + 4, { k: "T", z: 17 }); let y = y0 + 32; lg.forEach(([n, c, v]) => { o.r(MX + 206, y + 1, 12, 12, c, 2); o.t(n, MX + 226, y, { k: "B", z: 11 }); o.t(fra(v) + (n == "Proteína" ? ", do tamanho da " + (p.fo ? "palma da mão" : "sua mão aberta") : ""), MX + 226, y + 15, { z: 10, c: DIM, w: CW - 230 }); y += 36 }); o.t("Mais um fio de azeite por prato.", MX + 206, y + 1, { z: 10 }); o.y = y0 + 180 }
   const vist = p.Npos > 1 ? ["Opção A", "Opção B", "Opção C"] : [""];
-  o.h2(p.Npos == 1 ? "Seu cardápio de todo dia" : "Suas opções de cardápio", 90); if (p.Npos > 1) o.p("Alterne as opções durante a semana. Em cada uma, o dia inteiro combina.", { c: DIM });
+  o.h2(p.Npos == 1 ? "Sugestão para o dia a dia" : "Suas opções de refeição", 90); if (p.Npos > 1) o.p("Alterne as opções durante a semana. Em cada uma, o dia inteiro combina.", { c: DIM });
   p.slots.forEach(s => { const ls = p.cardapio.map((c, i) => [vist[i], [...new Set(c.ref[2][s].map(x => x[0]))].filter(k => k != "azeite").map(nome).join(", ")]), wT = p.Npos > 1 ? 58 : 0, hs = ls.map(l => o.alt(l[1], { z: 10.3, w: CW - 128 - wT, l: 1.35 })), h = Math.max(38, hs.reduce((a, b) => a + b + 3, 0) + 16); o.cabe(h + 5); o.r(MX, o.y, CW, h, SF, 6); o.r(MX, o.y, 100, h, BK, 6); o.t(p.H[s], MX + 11, o.y + 8, { k: "T", z: 15, c: OR }); o.t(p.NM[s], MX + 11, o.y + 25, { z: 8.6, c: "#ffffff", w: 90 }); let y = o.y + 9; ls.forEach((l, i) => { if (wT) o.t(l[0], MX + 113, y, { k: "B", z: 10.3, c: ORE }); o.t(l[1], MX + 113 + wT, y, { z: 10.3, w: CW - 128 - wT, l: 1.35 }); y += hs[i] + 3 }); o.y += h + 5 });
   }
 
@@ -110,7 +110,7 @@ export async function pdfAluno(p) {
   // acompanhamento
   const alt = 250; if (o.y + alt > H - 46) o.nova(); o.h2("Acompanhe sua evolução", 150); o.p(p.trava ? "Anote toda semana. Constância é o que conta agora." : "Meça sempre no mesmo dia da semana, de manhã. A cintura e as roupas dizem mais que a balança.", { c: DIM });
   { const l = p.trava ? ["Treinos feitos", "Caminhadas", "Disposição (0 a 10)"] : ["Peso (kg)", "Cintura (cm)", "Treinos feitos", "Disposição (0 a 10)"], a = 110, w = (CW - a) / 12; o.r(MX, o.y, CW, 20, BK); o.t("Semana", MX + 7, o.y + 5.5, { k: "B", z: 8.8, c: "#ffffff" }); for (let i = 0; i < 12; i++) o.t(String(i + 1), MX + a + w * (i + .5), o.y + 5.5, { k: "B", z: 8.8, c: "#ffffff", a: "center" }); o.y += 20; l.forEach(n => { o.t(n, MX + 7, o.y + 7, { k: "B", z: 9 }); d.setDrawColor(LN); d.setLineWidth(.7); for (let i = 0; i < 12; i++) d.rect(MX + a + w * i, o.y, w, 24); o.li(MX, o.y + 24, MX + a, o.y + 24); o.y += 24 }); o.y += 8 }
-  o.p("Este plano alimentar é uma referência geral de quantidades e não é uma prescrição de dieta. Para um acompanhamento individual, procure um nutricionista. Se sentir dor no peito, tontura ou falta de ar fora do normal, pare o treino e procure um médico.", { z: 8.8, c: DIM });
+  o.p("Este direcionamento alimentar é uma referência geral de quantidades. Não é dieta nem prescrição. Para um acompanhamento individual, procure um nutricionista. Se sentir dor no peito, tontura ou falta de ar fora do normal, pare o treino e procure um médico.", { z: 8.8, c: DIM });
   return o.fim("Luis Gomes Personal Trainer, " + mi(ESP) + "  |  "  + p.nome) }
 
 export async function pdfFicha(p) {
@@ -131,4 +131,4 @@ export async function pdfFicha(p) {
   o.nova(); o.h1("O que cada resposta mudou"); o.tab([["Pergunta", 1.3], ["Resposta", 2.4], ["Efeito no plano", 2.9]], p.dec, { z: 9 });
   o.p("Fontes: regras de volume, calorias, proteína, gordura e refeições do vídeo de @fiuzacort. Alimentos: Tabela TACO, 4ª edição (Unicamp); whey, soja, tofu e leite com valores típicos de rótulo.", { z: 8.6, c: DIM });
   return o.fim("Ficha do personal, uso interno  |  " + p.nome) }
-export const arquivo = (p, t) => (t == "ficha" ? "Ficha do personal - " : "Planejamento - ") + p.nome.replace(/[^\p{L}\d ._-]/gu, "").slice(0, 60) + ".pdf";
+export const arquivo = (p, t) => (t == "ficha" ? "Ficha do personal - " : "Direcionamento - ") + p.nome.replace(/[^\p{L}\d ._-]/gu, "").slice(0, 60) + ".pdf";

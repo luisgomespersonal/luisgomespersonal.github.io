@@ -1,10 +1,10 @@
-# Avaliação de treino e alimentação
+# Orientação de treino e direcionamento alimentar
 
 Quiz de avaliação do personal trainer Luis Gomes. Página leve, sem instalação, publicada no GitHub Pages em https://luisgomespersonal.github.io
 
-As respostas não ficam guardadas aqui: vão para o e-mail configurado, pelo FormSubmit, ou pelo WhatsApp.
+As respostas não ficam guardadas aqui: vão pelo WhatsApp ou para o e-mail do personal, pelo script `envio.gs`.
 
-Para trocar o e-mail ou o telefone, edite `EMAIL` e `WHATS` no bloco CONFIGURAÇÃO do `index.html`. Ao trocar o e-mail, faça um envio de teste e confirme no e-mail de ativação do FormSubmit.
+Para trocar o telefone ou o endereço de envio, edite `WHATS` e `API` no bloco CONFIGURAÇÃO do `index.html`.
 
 Bibliotecas: three.js (MIT) e a fonte Saira Condensed (OFL).
 
