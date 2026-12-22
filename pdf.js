@@ -3,6 +3,7 @@ import { F } from "./alimentos.js";
 import { tot, qtd } from "./plano.js";
 import * as LG from "./logo.js";
 const BK = "#0b0b0c", OR = "#ff7a1a", ORE = "#b34700", INK = "#1b1b1e", DIM = "#5f5f66", LN = "#dcdcdf", SF = "#f4f3f1", W = 595.28, H = 841.89, MX = 40, CW = W - 80;
+const ESP = "Especialista em Fisiologia Clínica na Reabilitação Física";
 let base = null;
 const b64 = async u => { const r = await fetch(u); if (!r.ok) throw Error(u); const a = new Uint8Array(await r.arrayBuffer()); let s = ""; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s) };
 export function prepara() { // carrega biblioteca, letras e foto uma única vez
@@ -21,7 +22,7 @@ function folha(A, p, titulo) {
   o.r = (x, y, w, h, c, q = 0) => { d.setFillColor(c); q ? d.roundedRect(x, y, w, h, q, q, "F") : d.rect(x, y, w, h, "F") };
   o.li = (x1, y1, x2, y2, c = LN, w = .7) => { d.setDrawColor(c); d.setLineWidth(w); d.line(x1, y1, x2, y2) };
   o.logo = (g, x, y, h, c = "#ffffff") => { const s = h / g.h; d.setFillColor(c); d.path(g.p.map(([op, ...v]) => ({ op: { M: "m", L: "l", C: "c", Z: "h" }[op], c: v.map((n, i) => i % 2 ? y + n * s : x + n * s) }))); d.fillEvenOdd(); return g.w * s };
-  o.topo = () => { o.r(0, 0, W, 50, BK); o.r(0, 50, W, 3, OR); const w = o.logo(LG.L, MX, 11, 28); o.logo(LG.N, MX + w + 10, 14, 22); o.t(p.nome, W - MX, 20, { k: "B", z: 10, c: "#ffffff", w: 260, a: "right", max: 1 }); o.y = 76 };
+  o.topo = () => { o.r(0, 0, W, 50, BK); o.r(0, 50, W, 3, OR); const w = o.logo(LG.L, MX, 11, 28); o.logo(LG.N, MX + w + 10, 10, 20); o.t(ESP, MX + w + 10, 33.5, { z: 6.8, c: "#ffb27a" }); o.t(p.nome, W - MX, 20, { k: "B", z: 10, c: "#ffffff", w: 260, a: "right", max: 1 }); o.y = 76 };
   o.nova = () => { d.addPage(); o.topo() };
   o.cabe = h => { if (o.y + h > H - 46) { o.nova(); return true } };
   o.h1 = s => { o.y += o.t(s, MX, o.y, { k: "T", z: 27, l: 1.05 }) + 6 };
@@ -34,7 +35,7 @@ function folha(A, p, titulo) {
 function capa(o, A, p, l1, l2, ym) {
   const { d } = o, h = 356; o.r(0, 0, W, h, BK); o.r(0, h, W, 4, OR);
   d.addImage("data:image/jpeg;base64," + A.foto, "JPEG", W - 262, h - 246, 236, 236, "foto", "FAST");
-  const w = o.logo(LG.L, MX, 34, 50); o.logo(LG.N, MX + w + 14, 38, 42);
+  const w = o.logo(LG.L, MX, 34, 50); o.logo(LG.N, MX + w + 14, 38, 42); o.t(ESP, MX, 92, { k: "B", z: 9.6, c: "#ffb27a", w: 400 });
   let y = 122; y += o.t(l1, MX, y, { k: "T", z: 25, c: "#ffffff", w: 330, l: 1.06 }) + 12;
   let z = 50, r; for (; z > 24; z -= 2) { o.f("T", z); r = d.splitTextToSize(limpa(p.nome), 296); if (r.length * z * .98 < h - y - 52 && r.every(q => d.getTextWidth(q) <= 298)) break }
   o.t(p.nome, MX, y, { k: "T", z, c: OR, w: 298, l: .98 }); o.t(l2, MX, h - 32, { z: 10.5, c: "#c9c6c1", w: 300 }); o.y = h + 24 }
@@ -110,7 +111,7 @@ export async function pdfAluno(p) {
   const alt = 250; if (o.y + alt > H - 46) o.nova(); o.h2("Acompanhe sua evolução", 150); o.p(p.trava ? "Anote toda semana. Constância é o que conta agora." : "Meça sempre no mesmo dia da semana, de manhã. A cintura e as roupas dizem mais que a balança.", { c: DIM });
   { const l = p.trava ? ["Treinos feitos", "Caminhadas", "Disposição (0 a 10)"] : ["Peso (kg)", "Cintura (cm)", "Treinos feitos", "Disposição (0 a 10)"], a = 110, w = (CW - a) / 12; o.r(MX, o.y, CW, 20, BK); o.t("Semana", MX + 7, o.y + 5.5, { k: "B", z: 8.8, c: "#ffffff" }); for (let i = 0; i < 12; i++) o.t(String(i + 1), MX + a + w * (i + .5), o.y + 5.5, { k: "B", z: 8.8, c: "#ffffff", a: "center" }); o.y += 20; l.forEach(n => { o.t(n, MX + 7, o.y + 7, { k: "B", z: 9 }); d.setDrawColor(LN); d.setLineWidth(.7); for (let i = 0; i < 12; i++) d.rect(MX + a + w * i, o.y, w, 24); o.li(MX, o.y + 24, MX + a, o.y + 24); o.y += 24 }); o.y += 8 }
   o.p("Este plano alimentar é uma referência geral de quantidades e não é uma prescrição de dieta. Para um acompanhamento individual, procure um nutricionista. Se sentir dor no peito, tontura ou falta de ar fora do normal, pare o treino e procure um médico.", { z: 8.8, c: DIM });
-  return o.fim("Luis Gomes Personal Trainer  |  Planejamento de " + p.nome) }
+  return o.fim("Luis Gomes Personal Trainer, " + mi(ESP) + "  |  "  + p.nome) }
 
 export async function pdfFicha(p) {
   const A = await prepara(), o = folha(A, p, "Ficha do personal"), { d } = o;
