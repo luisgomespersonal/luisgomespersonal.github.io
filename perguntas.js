@@ -25,8 +25,8 @@ const Q=[
 {s:2,id:"local",r:"Local",p:"Onde você vai treinar?",t:"um",o:["Academia","Academia do condomínio","Em casa","Ao ar livre"]},
 {s:3,id:"refs",r:"Refeições por dia",p:"Quantas refeições por dia você quer fazer?",t:"um",o:[["3 refeições","Café, almoço e janta"],["4 refeições","Com um lanche à tarde"],["5 refeições","Porções menores, mais vezes"],["Você me indica",""]]},
 {s:3,id:"prat",r:"Variedade de comida",p:"Quanta variedade você quer na alimentação?",d:"Quanto menos variedade, menos trabalho para comprar e cozinhar.",t:"um",o:[["Pouca variedade","Uma proteína e um carboidrato por refeição, quase igual todo dia"],["Variedade média","Duas sugestões para alternar na semana"],["Muita variedade","Três sugestões, com proteínas e carboidratos diferentes"]]},
-{s:3,id:"prot",r:"Proteínas que come",p:"Quais destes você come numa boa?",t:"var",o:["Frango","Carne vermelha","Ovos","Peixe","Carne de porco","Leite, iogurte e queijo"],x:1},
-{s:3,id:"carb",r:"Carboidratos que come",p:"E destes, quais você quer no dia a dia?",t:"var",o:["Arroz","Feijão","Pão","Cuscuz ou tapioca","Batata ou mandioca","Macarrão","Aveia","Frutas"],x:1},
+{s:3,velha:1,se:a=>false,id:"prot",r:"Proteínas que come",p:"Quais destes você come numa boa?",t:"var",o:["Frango","Carne vermelha","Ovos","Peixe","Carne de porco","Leite, iogurte e queijo"],x:1},
+{s:3,velha:1,se:a=>false,id:"carb",r:"Carboidratos que come",p:"E destes, quais você quer no dia a dia?",t:"var",o:["Arroz","Feijão","Pão","Cuscuz ou tapioca","Batata ou mandioca","Macarrão","Aveia","Frutas"],x:1},
 {s:3,id:"fome",r:"Mais fome",p:"Em que hora do dia você sente mais fome?",t:"um",o:["De manhã ou no almoço","À tarde","À noite","Igual o dia todo"]},
 {s:3,id:"doce",r:"Doce e refrigerante",p:"Com que frequência você come doce ou toma refrigerante?",t:"um",o:["Quase nunca","1 a 3 vezes por semana","Quase todo dia"]},
 {s:3,id:"casa",r:"Onde almoça",p:"Onde você almoça na maioria dos dias?",t:"um",o:["Em casa","Levo marmita","Restaurante ou lanchonete"]},
@@ -44,14 +44,21 @@ const Q=[
 {s:5,id:"rem",r:"Usa remédio",p:"Toma algum remédio todo dia?",t:"um",o:["Não","Sim"]},
 {s:5,id:"quais",r:"Quais remédios",p:"Quais remédios?",t:"area",ph:"Escreva os nomes",se:a=>a.rem=="Sim"},
 {s:5,id:"grav",r:"Gravidez",p:"Você está grávida ou amamentando?",t:"um",o:["Não","Estou grávida","Estou amamentando"],se:a=>a.sexo=="Mulher"},
-{s:5,id:"obs",r:"Observação",p:"Quer me contar mais alguma coisa?",d:"Rotina, dificuldade, algo que já tentou. Se não quiser, é só continuar.",t:"area",opt:1}
+{s:5,id:"obs",r:"Observação",p:"Quer me contar mais alguma coisa?",d:"Rotina, dificuldade, algo que já tentou. Se não quiser, é só continuar.",t:"area",opt:1},
+// uma pergunta por refeição: só entra no plano o que a pessoa já tem fácil. "dep" diz depois de qual pergunta ela aparece
+{s:3,dep:"prat",g2:1,id:"cafeA",r:"Café da manhã",p:"No café da manhã, o que é mais fácil você ter?",d:"Marque o que você já costuma comprar ou ter em casa.",t:"var",o:["Ovos", "Pão francês", "Pão integral", "Cuscuz", "Tapioca", "Aveia", "Leite", "Iogurte", "Queijo", "Banana", "Mamão", "Maçã", "Outras frutas"],x:1},
+{s:3,dep:"prat",g2:1,id:"almA",r:"Almoço",p:"E no almoço, o que é mais fácil você ter?",d:"Marque pelo menos uma carne, ovo ou soja, e um acompanhamento.",t:"var",o:["Frango", "Carne vermelha (bife)", "Carne moída", "Ovos", "Peixe", "Carne de porco", "Atum ou sardinha em lata", "Proteína de soja ou tofu", "Arroz", "Feijão", "Batata inglesa", "Batata-doce", "Mandioca", "Macarrão", "Cuscuz"],x:1},
+{s:3,dep:"prat",g2:1,id:"lanA",r:"Lanche",p:"E no lanche, o que é mais fácil você ter?",d:"Pense no que dá para levar ou preparar rápido.",t:"var",o:["Banana", "Maçã", "Mamão", "Outras frutas", "Iogurte", "Leite", "Queijo", "Ovos", "Pão francês", "Pão integral", "Cuscuz", "Tapioca", "Aveia", "Castanhas ou amendoim"],x:1,se:a=>a.refs!="3 refeições"},
+{s:3,dep:"prat",g2:1,id:"janA",r:"Jantar",p:"E no jantar?",d:"Se você janta o mesmo que almoça, marque só a primeira.",t:"var",o:["Igual ao almoço", "Frango", "Carne vermelha (bife)", "Carne moída", "Ovos", "Peixe", "Carne de porco", "Atum ou sardinha em lata", "Proteína de soja ou tofu", "Arroz", "Feijão", "Batata inglesa", "Batata-doce", "Mandioca", "Macarrão", "Cuscuz", "Pão", "Tapioca"],x:1}
 ];
+const VISTAS = a => { const f = q => q.dep ? Q.findIndex(x => x.id == q.dep) + .5 : Q.indexOf(q); return Q.filter(q => !q.velha && (!q.se || q.se(a))).sort((x, y) => f(x) - f(y)) }; // ordem na tela
+const BASICO = (id, v) => id != "almA" || !v || !v.length || (v.some(x => ["Frango", "Carne vermelha (bife)", "Carne moída", "Ovos", "Peixe", "Carne de porco", "Atum ou sardinha em lata", "Proteína de soja ou tofu"].includes(x)) && v.some(x => ["Arroz", "Feijão", "Batata inglesa", "Batata-doce", "Mandioca", "Macarrão", "Cuscuz"].includes(x)));
 const CURTO = {
   A: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
   op: q => q.o.map(o => [].concat(o)[0]),
   faz(a) { // respostas -> só letras e números (o WhatsApp não mexe)
     const lim = t => String(t || "").replace(/[|~]/g, "/").trim();
-    const v = Q.map(q => { if (q.se && !q.se(a)) return ""; const x = a[q.id]; if (q.t == "um") { const i = CURTO.op(q).indexOf(x); return i < 0 ? "" : i.toString(36) } if (q.t == "var") { const m = CURTO.op(q).reduce((s, o, i) => s + ((x || []).includes(o) ? 2 ** i : 0), 0), o = lim(a[q.id + "_x"]); return (m ? m.toString(36) : "") + (o ? "~" + o : "") } return lim(x) });
+    const v = Q.map(q => { if (q.velha ? !a[q.id] && !a[q.id + "_x"] : q.se && !q.se(a)) return ""; const x = a[q.id]; if (q.t == "um") { const i = CURTO.op(q).indexOf(x); return i < 0 ? "" : i.toString(36) } if (q.t == "var") { const m = CURTO.op(q).reduce((s, o, i) => s + ((x || []).includes(o) ? 2 ** i : 0), 0), o = lim(a[q.id + "_x"]); return (m ? m.toString(36) : "") + (o ? "~" + o : "") } return lim(x) });
     let n = 1n; for (const b of new TextEncoder().encode("1" + v.join("|").replace(/\|+$/, ""))) n = n * 256n + BigInt(b); let s = ""; while (n) { s = CURTO.A[Number(n % 62n)] + s; n /= 62n } return "z" + s },
   le(s) { let n = 0n; for (const c of s.slice(1)) { const i = CURTO.A.indexOf(c); if (i < 0) throw Error("código"); n = n * 62n + BigInt(i) } const b = []; while (n > 1n) { b.unshift(Number(n % 256n)); n /= 256n } const t = new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(b)); if (t[0] != "1") throw Error("versão"); const v = t.slice(1).split("|"), a = {};
     Q.forEach((q, i) => { const x = v[i] || ""; if (!x) return; if (q.t == "um") a[q.id] = CURTO.op(q)[parseInt(x, 36)]; else if (q.t == "var") { const [m, o] = x.split("~"), k = parseInt(m || "0", 36); a[q.id] = CURTO.op(q).filter((_, j) => Math.floor(k / 2 ** j) % 2); if (o) a[q.id + "_x"] = o } else a[q.id] = x }); return a },

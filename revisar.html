@@ -47,9 +47,9 @@ input:focus,select:focus,textarea:focus{background:#fff;color:#111;border-color:
 <label>Recado para o aluno<small>Aparece na primeira página do PDF</small><textarea id="recado" maxlength="500"></textarea></label>
 </div></main>
 <div class="ft" id="ft" hidden><div><button class="b" id="mandar" disabled>Preparando PDF...</button><div class="s"><a class="b" id="ver" target="_blank">Ver do aluno</a><a class="b" id="ficha" target="_blank">Minha ficha</a><a class="b" id="zap" target="_blank" rel="noopener">Conversa</a></div></div></div>
-<script src="perguntas.js"></script>
+<script src="perguntas.js?v=12"></script>
 <script type="module">
-import {montar} from "./plano.js";import {pdfAluno,pdfFicha,arquivo} from "./pdf.js";
+import {montar} from "./plano.js?v=12";import {pdfAluno,pdfFicha,arquivo} from "./pdf.js?v=12";
 const $=i=>document.getElementById(i);let A,O={},p,file,vez=0,t,urls=[];
 let cortado=false;
 const pega=t=>{const r=CURTO.abre(t);if(!r||!r.a||!r.a.nome||!r.a.peso||!r.a.altura||!r.a.idade)return null;cortado=r.cortado;return r.a};
@@ -59,7 +59,7 @@ try{if(sessionStorage.getItem("cortado")){cortado=true;sessionStorage.removeItem
 if(!A)$("nada").hidden=false;else{$("tudo").hidden=$("ft").hidden=false;
  const mil=x=>Math.round(x).toLocaleString("pt-BR");
  const pinta=()=>{p=montar(A,O);$("nome").textContent=p.nome;$("res").textContent=p.objetivo+". "+p.perfil+". "+p.idade+" anos, "+A.peso+" kg, "+A.altura+" cm.";
-  const falta=Q.filter(q=>!q.opt&&(!q.se||q.se(A))&&!(A[q.id]||[]).length&&!A[q.id+"_x"]).map(q=>q.r);if(cortado||falta.length)p.alertas.unshift({n:1,t:"O link chegou cortado. "+(falta.length?"Faltaram estas respostas, pergunte ao aluno: "+falta.join(", ")+".":"Confira as últimas respostas com o aluno.")});
+  const falta=VISTAS(A).filter(q=>!q.opt&&!(q.dep&&(A.prot||A.carb))&&!(A[q.id]||[]).length&&!A[q.id+"_x"]).map(q=>q.r);if(cortado||falta.length)p.alertas.unshift({n:1,t:"O link chegou cortado. "+(falta.length?"Faltaram estas respostas, pergunte ao aluno: "+falta.join(", ")+".":"Confira as últimas respostas com o aluno.")});
   $("als").replaceChildren(...p.alertas.map(a=>{const d=document.createElement("div"),b=document.createElement("b");d.className="al"+(a.n==2?" x":"");b.textContent=a.n==2?"Não aplicar metas":"Atenção";d.append(b,a.t);return d}));
   $("nums").hidden=$("so").hidden=$("gl").hidden=p.trava;$("n").replaceChildren(...[...p.fases.map(f=>[mil(f.k),"kcal, "+f.n.toLowerCase()]),[p.prot+" g","proteína"],[p.gord+" g","gordura"],[p.series.replace("cerca de ",""),"séries por músculo"]].map(([a,b])=>{const d=document.createElement("div"),s=document.createElement("strong"),q=document.createElement("span");s.textContent=a;q.textContent=b;d.append(s,q);return d}))};
  const gera=async()=>{const v=++vez;$("mandar").disabled=true;$("mandar").textContent="Preparando PDF...";try{const [a,f]=[await pdfAluno(p),await pdfFicha(p)];if(v!=vez)return;file=new File([a],arquivo(p),{type:"application/pdf"});const g=new File([f],arquivo(p,"ficha"),{type:"application/pdf"});urls.forEach(u=>URL.revokeObjectURL(u));urls=[URL.createObjectURL(file),URL.createObjectURL(g)];$("ver").href=urls[0];$("ficha").href=urls[1];$("mandar").disabled=false;$("mandar").textContent="Enviar PDF para o aluno"}catch(e){if(v==vez)$("mandar").textContent="Erro ao gerar. Recarregue a página."}};

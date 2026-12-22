@@ -1,4 +1,4 @@
-// Por 100 g. Fonte: Tabela TACO, 4ª edição (Unicamp). Whey, proteína vegetal, soja, tofu e macros do leite: valores típicos de rótulo.
+// Por 100 g. Fonte: Tabela TACO, 4ª edição (Unicamp). Whey, proteína vegetal, soja, tofu, tapioca e macros do leite: valores típicos de rótulo.
 export const F = {
   arroz: {"n": "Arroz branco cozido", "p": 2.5, "c": 28.1, "f": 0.2, "fib": 1.6},
   arrozi: {"n": "Arroz integral cozido", "p": 2.6, "c": 25.8, "f": 1.0, "fib": 2.7},
@@ -46,4 +46,7 @@ export const F = {
   tofu: {"n": "Tofu", "p": 6.6, "c": 2.1, "f": 4, "fib": 0.8},
   pts: {"n": "Proteína de soja (peso seco)", "p": 50, "c": 30, "f": 1.5, "fib": 15},
   veg: {"n": "Proteína vegetal em pó", "p": 75, "c": 8, "f": 6, "fib": 2},
+  moida: {"n": "Carne moída", "p": 26.7, "c": 0.0, "f": 10.9, "fib": 0},
+  atum: {"n": "Atum em lata", "p": 26.2, "c": 0.0, "f": 6.0, "fib": 0},
+  tapioca: {"n": "Tapioca (goma)", "p": 0, "c": 54, "f": 0, "fib": 0},
 };

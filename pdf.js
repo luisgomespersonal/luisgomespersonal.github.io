@@ -1,6 +1,6 @@
 // Monta os dois PDFs: o do aluno (guia, sem gramas) e a ficha do personal (números, alertas e decisões).
-import { F } from "./alimentos.js";
-import { tot, qtd } from "./plano.js";
+import { F } from "./alimentos.js?v=12";
+import { tot, qtd } from "./plano.js?v=12";
 import * as LG from "./logo.js";
 const BK = "#0b0b0c", OR = "#ff7a1a", ORE = "#b34700", INK = "#1b1b1e", DIM = "#5f5f66", LN = "#dcdcdf", SF = "#f4f3f1", W = 595.28, H = 841.89, MX = 40, CW = W - 80;
 const ESP = "Especialista em Fisiologia Clínica na Reabilitação Física";
@@ -8,7 +8,7 @@ let base = null;
 const b64 = async u => { const r = await fetch(u); if (!r.ok) throw Error(u); const a = new Uint8Array(await r.arrayBuffer()); let s = ""; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s) };
 export function prepara() { // carrega biblioteca, letras e foto uma única vez
   return base ||= (async () => { const lib = window.jspdf ? 0 : new Promise((ok, no) => { const s = document.createElement("script"); s.src = new URL("jspdf.js", import.meta.url); s.onload = ok; s.onerror = no; document.head.append(s) }); const [R, B, T, foto] = await Promise.all(["fR.ttf", "fB.ttf", "fT.ttf", "foto.jpg"].map(x => b64(new URL(x, import.meta.url))).concat(lib)); return { R, B, T, foto } })().catch(e => { base = null; throw e }) }
-const curto = s => String(s).replace(/ (cozido|cozida|grelhado|assado|assada|refogada|em flocos|torrado|com casca|prata|papaia|pera|\(peso seco\)|de milho|minas frescal|integral(?=$| sem))/g, "").replace(/^Ovo$/, "Ovos").replace("Peito de frango", "Frango").replace("Arroz branco", "Arroz").replace("Patinho", "Carne magra").replace("Lombo suíno", "Lombo de porco").replace("Peixe branco", "Peixe");
+const curto = s => String(s).replace(/ (cozido|cozida|grelhado|assado|assada|refogada|em flocos|torrado|com casca|prata|papaia|pera|\(peso seco\)|de milho|\\(goma\\)|minas frescal|integral(?=$| sem))/g, "").replace(/^Ovo$/, "Ovos").replace("Peito de frango", "Frango").replace("Arroz branco", "Arroz").replace("Patinho", "Carne magra").replace("Lombo suíno", "Lombo de porco").replace("Peixe branco", "Peixe");
 const mil = x => Math.round(x).toString().replace(/\B(?=(\d{3})+$)/g, "."), mi = s => s ? s[0].toLowerCase() + s.slice(1) : s, limpa = s => String(s).replace(/[^\n\x20-\x7e\u00a0-\u00ff\u2013\u2014\u2018-\u201d\u2022\u2026]/g, "");
 
 function folha(A, p, titulo) {
@@ -74,8 +74,8 @@ export async function pdfAluno(p) {
   // alimentação
   const nome = k => mi(k == "arrozi" || k == "paoi" ? p.nz(k).replace(" cozido", "") : curto(p.nz(k))), M = s => s[0].toUpperCase() + s.slice(1), VD = ["brocolis", "couve", "alface", "tomate", "cenoura", "beterraba", "abobora", "abobrinha"];
   // medida: sempre gramas e, quando existe, a unidade do dia a dia
-  const mei = (n, um, dois) => { n = Math.max(.5, Math.round(n * 2) / 2); return n == .5 ? (/^(colher|fatia|concha|dose|banana|maçã|laranja)/.test(um) ? "meia " : "meio ") + um : n % 1 ? Math.floor(n) + " " + (n > 2 ? dois : um) + (/^(colher|fatia|concha|dose|banana|maçã|laranja)/.test(um) ? " e meia" : " e meio") : n + " " + (n > 1 ? dois : um) };
-  const UM = { frango: [100, "filé", "filés"], patinho: [100, "bife", "bifes"], lombo: [100, "bife", "bifes"], merluza: [100, "filé", "filés"], ovo: [50, "ovo", "ovos"], pao: [50, "pão francês", "pães franceses"], paoi: [25, "fatia", "fatias"], banana: [80, "banana", "bananas"], maca: [130, "maçã", "maçãs"], laranja: [180, "laranja", "laranjas"], feijao: [140, "concha", "conchas"], feijaop: [140, "concha", "conchas"], lentilha: [140, "concha", "conchas"], aveia: [15, "colher de sopa", "colheres de sopa"], leite: [200, "copo", "copos"], iogurte: [170, "pote", "potes"], queijo: [30, "fatia", "fatias"], mamao: [170, "fatia", "fatias"], whey: [30, "dose", "doses"], veg: [30, "dose", "doses"] };
+  const mei = (n, um, dois) => { n = Math.max(.5, Math.round(n * 2) / 2); return n == .5 ? (/^(colher|lata|fatia|concha|dose|banana|maçã|laranja)/.test(um) ? "meia " : "meio ") + um : n % 1 ? Math.floor(n) + " " + (n > 2 ? dois : um) + (/^(colher|lata|fatia|concha|dose|banana|maçã|laranja)/.test(um) ? " e meia" : " e meio") : n + " " + (n > 1 ? dois : um) };
+  const UM = { frango: [100, "filé", "filés"], patinho: [100, "bife", "bifes"], moida: [25, "colher de sopa", "colheres de sopa"], atum: [120, "lata", "latas"], lombo: [100, "bife", "bifes"], merluza: [100, "filé", "filés"], ovo: [50, "ovo", "ovos"], pao: [50, "pão francês", "pães franceses"], paoi: [25, "fatia", "fatias"], banana: [80, "banana", "bananas"], maca: [130, "maçã", "maçãs"], laranja: [180, "laranja", "laranjas"], feijao: [140, "concha", "conchas"], feijaop: [140, "concha", "conchas"], lentilha: [140, "concha", "conchas"], aveia: [15, "colher de sopa", "colheres de sopa"], leite: [200, "copo", "copos"], iogurte: [170, "pote", "potes"], queijo: [30, "fatia", "fatias"], mamao: [170, "fatia", "fatias"], whey: [30, "dose", "doses"], veg: [30, "dose", "doses"] };
   const uni = (k, g) => k == "arroz" || k == "arrozi" ? (g > 200 ? Math.round(g / 45) + " colheres de servir" : Math.max(1, Math.round(g / 25)) + (g < 38 ? " colher" : " colheres") + " de sopa") : k == "azeite" ? (g < 8 ? "1 colher de chá" : mei(g / 13, "colher de sopa", "colheres de sopa")) : UM[k] ? mei(g / UM[k][0], UM[k][1], UM[k][2]) : "";
   const gr = (k, g) => g + (k == "leite" ? " ml" : " g") + (k == "macarrao" || k == "pts" ? " (peso seco)" : ""), CONTA = ["ovo", "pao", "banana", "maca", "laranja"];
   const med = (k, g) => { const u = uni(k, g); return gr(k, g) + (u ? " (" + u + ")" : "") };
