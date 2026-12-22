@@ -1,6 +1,6 @@
 # Avaliação de treino e alimentação
 
-Quiz de avaliação do Luis Gomes Personal. Página leve, sem instalação, publicada no GitHub Pages.
+Quiz de avaliação do personal trainer Luis Gomes. Página leve, sem instalação, publicada no GitHub Pages em https://luisgomespersonal.github.io
 
 As respostas não ficam guardadas aqui: vão para o e-mail configurado, pelo FormSubmit, ou pelo WhatsApp.
 

@@ -12,8 +12,8 @@
 <link rel="icon" href="icone.svg">
 <link rel="apple-touch-icon" href="icone.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://euatravessador.github.io/avaliacao/">
-<meta property="og:image" content="https://euatravessador.github.io/avaliacao/capa.jpg">
+<meta property="og:url" content="https://luisgomespersonal.github.io/">
+<meta property="og:image" content="https://luisgomespersonal.github.io/capa.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preload" href="luis.webp" as="image">
 <link rel="preload" href="s800.woff2" as="font" type="font/woff2" crossorigin>
@@ -123,7 +123,7 @@ dl{margin:20px 0 0}
 <h1>Plano direcionado ao seu objetivo</h1>
 <p class="d">Responda este quiz rápido e eu te oriento melhor no treino da semana e na alimentação.</p>
 <div class="fim"><button class="b" id="go">Começar o quiz</button>
-<small>Cerca de 4 minutos, quase tudo só tocando</small></div>
+<small>Cerca de 5 minutos, quase tudo só tocando</small></div>
 </div>
 <section class="como"><h2>Para que serve</h2>
 <div><h3>Você responde</h3><p>Perguntas sobre seu corpo, objetivo, rotina, treino e comida.</p></div>
@@ -149,6 +149,8 @@ const Q=[
 {s:0,id:"resp",r:"Responsável",p:"Qual é o nome do seu responsável?",d:"Como você é menor de 18 anos, responda junto com ele.",t:"txt",se:a=>+a.idade<18},
 {s:0,id:"peso",r:"Peso",p:"Quanto você pesa?",d:"Pode ser aproximado.",t:"num",u:"kg",min:30,max:300,dec:1},
 {s:0,id:"altura",r:"Altura",p:"Qual é a sua altura?",d:"Em centímetros. Exemplo: 1,70 m é 170.",t:"num",u:"cm",min:120,max:220},
+{s:0,id:"cintura",r:"Cintura",p:"Quanto mede a sua cintura?",d:"Passe a fita na altura do umbigo, sem apertar. Ajuda a estimar a sua gordura. Se não tiver fita, é só continuar.",t:"num",u:"cm",min:50,max:200,opt:1},
+{s:0,id:"tend",r:"Peso nos últimos meses",p:"Nos últimos 3 meses, o seu peso...",t:"um",o:["Ficou igual","Subiu","Desceu"]},
 {s:1,id:"objetivo",r:"Objetivo",p:"O que você mais quer agora?",t:"um",o:["Reduzir gordura",["Ganhar massa muscular","Também para quem quer ganhar peso"],"Os dois: reduzir gordura e ganhar massa","Saúde e disposição"]},
 {s:1,id:"musculo",r:"Músculo",p:"Quanto músculo você sente que tem?",d:"Pense só no músculo. A gordura vem na próxima.",t:"um",o:[["Pouco músculo","Braços e pernas finos ou sem firmeza"],["Músculo mediano","Já tem alguma forma"],["Muito músculo","Todo mundo percebe que você treina"]]},
 {s:1,id:"gordura",r:"Gordura",p:"E de gordura, como você se vê?",t:"um",o:[["Pouca gordura","Corpo mais seco"],["Gordura localizada","Só em algumas regiões"],["Muita gordura","No corpo todo"]]},
@@ -158,11 +160,15 @@ const Q=[
 {s:2,id:"dias",r:"Dias por semana",p:"Quantos dias por semana você consegue treinar?",d:"Conte só o que dá para cumprir até em semana corrida.",t:"um",n:1,o:["2","3","4","5","6"]},
 {s:2,id:"hora",r:"Horário do treino",p:"Em que horário você treina ou quer treinar?",t:"um",o:["Cedo, das 5h às 8h","Manhã, das 8h às 12h","Tarde, das 12h às 18h","Noite, depois das 18h","Muda todo dia"]},
 {s:2,id:"dura",r:"Tempo por treino",p:"Quanto tempo você tem por treino?",t:"um",o:["Até 45 minutos","Cerca de 1 hora","Mais de 1 hora"]},
+{s:2,id:"outra",r:"Outra atividade",p:"Você faz outra atividade física?",d:"Corrida, futebol, bicicleta, luta, dança...",t:"um",o:["Não faço","1 ou 2 vezes por semana","3 vezes ou mais por semana"]},
 {s:2,id:"local",r:"Local",p:"Onde você vai treinar?",t:"um",o:["Academia","Academia do condomínio","Em casa","Ao ar livre"]},
 {s:3,id:"refs",r:"Refeições por dia",p:"Quantas refeições por dia você quer fazer?",t:"um",o:[["3 refeições","Café, almoço e janta"],["4 refeições","Com um lanche à tarde"],["5 refeições","Porções menores, mais vezes"],["Você me indica",""]]},
 {s:3,id:"prat",r:"Variedade de comida",p:"Quanta variedade você quer na alimentação?",d:"Quanto menos variedade, menos trabalho para comprar e cozinhar.",t:"um",o:[["Pouca variedade","Uma proteína e um carboidrato por refeição, quase igual todo dia"],["Variedade média","Dois cardápios para alternar na semana"],["Muita variedade","Três cardápios, com proteínas e carboidratos diferentes"]]},
 {s:3,id:"prot",r:"Proteínas que come",p:"Quais destes você come numa boa?",t:"var",o:["Frango","Carne vermelha","Ovos","Peixe","Carne de porco","Leite, iogurte e queijo"],x:1},
 {s:3,id:"carb",r:"Carboidratos que come",p:"E destes, quais você quer no dia a dia?",t:"var",o:["Arroz","Feijão","Pão","Cuscuz ou tapioca","Batata ou mandioca","Macarrão","Aveia","Frutas"],x:1},
+{s:3,id:"fome",r:"Mais fome",p:"Em que hora do dia você sente mais fome?",t:"um",o:["De manhã ou no almoço","À tarde","À noite","Igual o dia todo"]},
+{s:3,id:"doce",r:"Doce e refrigerante",p:"Com que frequência você come doce ou toma refrigerante?",t:"um",o:["Quase nunca","1 a 3 vezes por semana","Quase todo dia"]},
+{s:3,id:"casa",r:"Onde almoça",p:"Onde você almoça na maioria dos dias?",t:"um",o:["Em casa","Levo marmita","Restaurante ou lanchonete"]},
 {s:3,id:"verd",r:"Verduras e legumes",p:"Você come verduras e legumes?",t:"um",o:["Todo dia","Às vezes","Quase nunca"]},
 {s:3,id:"whey",r:"Whey",p:"Você usa whey protein?",t:"um",o:["Já uso","Não uso, mas topo usar","Não quero usar"]},
 {s:3,id:"restr",r:"Alergia ou restrição",p:"Tem alergia ou restrição com comida?",t:"var",o:["Não tenho","Lactose","Glúten","Ovo","Amendoim ou castanhas","Frutos do mar","Sou vegetariano(a)","Sou vegano(a)"],x:1},
@@ -214,7 +220,7 @@ function show(){
  if($("nx"))$("nx").onclick=()=>check(q)
 }
 function falta(q){
- const v=val(q);if(q.opt)return"";
+ const v=val(q);if(q.opt&&!(q.t=="num"&&v))return"";
  if(!v)return q.o?"Marque uma opção para continuar.":"Preencha para continuar.";
  if(q.id=="nome"&&v.split(/\s+/).length<2)return"Escreva nome e sobrenome.";
  if(q.t=="tel"){const n=v.replace(/\D/g,"");if(n.length<10||n.length>13)return"Confira o número, com DDD."}
