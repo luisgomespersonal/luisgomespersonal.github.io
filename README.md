@@ -1,4 +1,4 @@
-# Orientação de treino e direcionamento alimentar
+# Orientação de treino e sugestão alimentar
 
 Quiz de avaliação do personal trainer Luis Gomes. Página leve, sem instalação, publicada no GitHub Pages em https://luisgomespersonal.github.io
 
@@ -8,7 +8,7 @@ Para trocar o telefone ou o endereço de envio, edite `WHATS` e `API` no bloco C
 
 Bibliotecas: three.js (MIT) e a fonte Saira Condensed (OFL).
 
-## Como o plano é montado
+## Como as sugestões são montadas
 
 - `plano.js`: as regras. Cada resposta do quiz vira uma decisão (calorias, proteína, refeições, dias de treino, alimentos, alertas de saúde).
 - `alimentos.js`: base de alimentos (Tabela TACO).

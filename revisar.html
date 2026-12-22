@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Revisar plano | Luis Gomes Personal Trainer</title>
+<title>Revisar sugestões | Luis Gomes Personal Trainer</title>
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="icone.svg">
 <style>
@@ -20,6 +20,7 @@ p{margin:0}.d{color:var(--dim)}.mk{height:38px}
 label{display:block;margin-top:14px;font-weight:600}label small{font-weight:400;color:var(--dim);display:block}
 input,select,textarea{width:100%;margin-top:6px;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px;min-height:50px}
 input:focus,select:focus,textarea:focus{background:#fff;color:#111;border-color:var(--or);outline:none}textarea{min-height:96px}
+fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:600;padding:0}.dd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:6px}.dd button{font:600 15px system-ui,sans-serif;min-height:48px;padding:0;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.dd [aria-pressed=true]{background:var(--or);border-color:var(--or);color:#1b0d02}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
 .ft{position:fixed;inset:auto 0 0;background:#0b0b0cf2;border-top:1px solid var(--line);padding:12px 20px max(14px,env(safe-area-inset-bottom))}.ft>div{max-width:600px;margin:0 auto;display:grid;gap:8px}
 .b{border:0;border-radius:12px;background:var(--or);color:#1b0d02;font-size:21px;padding:15px;width:100%;text-align:center;text-decoration:none;cursor:pointer}.b:disabled{background:#4a3320;color:#cbb7a6}
@@ -29,27 +30,28 @@ input:focus,select:focus,textarea:focus{background:#fff;color:#111;border-color:
 </head>
 <body>
 <main><img class="mk" src="icone.svg" alt="Luis Gomes Personal Trainer"><p class="d" style="font-size:14px">Especialista em Fisiologia Clínica na Reabilitação Física</p>
-<div id="nada" hidden><h1>Abrir plano</h1><p>O link não trouxe as respostas inteiras. Dá para recuperar:</p>
+<div id="nada" hidden><h1>Abrir respostas</h1><p>O link não trouxe as respostas inteiras. Dá para recuperar:</p>
 <p style="margin-top:12px"><b>1.</b> No WhatsApp, segure o dedo na mensagem do aluno e toque em <b>Copiar</b>.<br><b>2.</b> Volte aqui e cole a mensagem inteira no campo abaixo.</p>
 <label for="cola">Mensagem do aluno<textarea id="cola" placeholder="Toque e segure aqui, depois toque em Colar"></textarea></label>
-<button class="b" id="abrir" type="button" style="margin-top:12px">Abrir plano</button><p id="aviso" role="alert" style="margin-top:12px;color:#ffb27a;font-weight:600"></p></div>
+<button class="b" id="abrir" type="button" style="margin-top:12px">Abrir respostas</button><p id="aviso" role="alert" style="margin-top:12px;color:#ffb27a;font-weight:600"></p></div>
 <div id="tudo" hidden>
 <h1 id="nome"></h1><p class="d" id="res"></p>
 <div id="als"></div>
 <div id="nums"><h2>Números (só para você)</h2><div class="n" id="n"></div></div>
 <h2>Ajustar</h2><p class="d">Os PDFs mudam sozinhos conforme você altera.</p>
 <label>Objetivo<select id="objetivo"><option>Reduzir gordura</option><option>Ganhar massa muscular</option><option value="Os dois: reduzir gordura e ganhar massa">Os dois</option><option>Saúde e disposição</option></select></label>
-<div class="g"><label>Treinos por semana<select id="dias"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-<label>Refeições por dia<select id="refs"><option>3</option><option>4</option><option>5</option></select></label></div>
+<fieldset><legend>Dias de treino</legend><div class="dd" id="dT"></div></fieldset>
+<fieldset><legend>Dias de caminhada</legend><div class="dd" id="dC"></div></fieldset>
+<div class="g"><label>Refeições por dia<select id="refs"><option>3</option><option>4</option><option>5</option></select></label></div>
 <div class="g" id="so"><label>Manutenção (kcal)<input id="manut" inputmode="numeric"></label><label>Ajuste final (%)<select id="aj"><option>-10</option><option>-5</option><option>0</option><option>5</option><option>10</option></select></label></div>
-<label id="gl">Gramas no PDF do aluno<select id="gramas"><option value="1">Mostrar as sugestões com gramas</option><option value="0">Só o direcionamento, sem gramas</option></select></label>
+<label id="gl">Gramas no PDF do aluno<select id="gramas"><option value="1">Mostrar as sugestões com gramas</option><option value="0">Só as ideias, sem gramas</option></select></label>
 <label>Tirar alimentos<small>Exemplo: peixe, banana</small><input id="tirar"></label>
 <label>Recado para o aluno<small>Aparece na primeira página do PDF</small><textarea id="recado" maxlength="500"></textarea></label>
 </div></main>
 <div class="ft" id="ft" hidden><div><button class="b" id="mandar" disabled>Preparando PDF...</button><div class="s"><a class="b" id="ver" target="_blank">Ver do aluno</a><a class="b" id="ficha" target="_blank">Minha ficha</a><a class="b" id="zap" target="_blank" rel="noopener">Conversa</a></div></div></div>
-<script src="perguntas.js?v=12"></script>
+<script src="perguntas.js?v=13"></script>
 <script type="module">
-import {montar} from "./plano.js?v=12";import {pdfAluno,pdfFicha,arquivo} from "./pdf.js?v=12";
+import {montar} from "./plano.js?v=13";import {pdfAluno,pdfFicha,arquivo} from "./pdf.js?v=13";
 const $=i=>document.getElementById(i);let A,O={},p,file,vez=0,t,urls=[];
 let cortado=false;
 const pega=t=>{const r=CURTO.abre(t);if(!r||!r.a||!r.a.nome||!r.a.peso||!r.a.altura||!r.a.idade)return null;cortado=r.cortado;return r.a};
@@ -59,13 +61,14 @@ try{if(sessionStorage.getItem("cortado")){cortado=true;sessionStorage.removeItem
 if(!A)$("nada").hidden=false;else{$("tudo").hidden=$("ft").hidden=false;
  const mil=x=>Math.round(x).toLocaleString("pt-BR");
  const pinta=()=>{p=montar(A,O);$("nome").textContent=p.nome;$("res").textContent=p.objetivo+". "+p.perfil+". "+p.idade+" anos, "+A.peso+" kg, "+A.altura+" cm.";
-  const falta=VISTAS(A).filter(q=>!q.opt&&!(q.dep&&(A.prot||A.carb))&&!(A[q.id]||[]).length&&!A[q.id+"_x"]).map(q=>q.r);if(cortado||falta.length)p.alertas.unshift({n:1,t:"O link chegou cortado. "+(falta.length?"Faltaram estas respostas, pergunte ao aluno: "+falta.join(", ")+".":"Confira as últimas respostas com o aluno.")});
+  const falta=VISTAS(A).filter(q=>!q.opt&&!(q.dep=="prat"?A.prot||A.carb:q.dep&&A.dias)&&!(A[q.id]||[]).length&&!A[q.id+"_x"]).map(q=>q.r);if(cortado||falta.length)p.alertas.unshift({n:1,t:"O link chegou cortado. "+(falta.length?"Faltaram estas respostas, pergunte ao aluno: "+falta.join(", ")+".":"Confira as últimas respostas com o aluno.")});
   $("als").replaceChildren(...p.alertas.map(a=>{const d=document.createElement("div"),b=document.createElement("b");d.className="al"+(a.n==2?" x":"");b.textContent=a.n==2?"Não aplicar metas":"Atenção";d.append(b,a.t);return d}));
   $("nums").hidden=$("so").hidden=$("gl").hidden=p.trava;$("n").replaceChildren(...[...p.fases.map(f=>[mil(f.k),"kcal, "+f.n.toLowerCase()]),[p.prot+" g","proteína"],[p.gord+" g","gordura"],[p.series.replace("cerca de ",""),"séries por músculo"]].map(([a,b])=>{const d=document.createElement("div"),s=document.createElement("strong"),q=document.createElement("span");s.textContent=a;q.textContent=b;d.append(s,q);return d}))};
  const gera=async()=>{const v=++vez;$("mandar").disabled=true;$("mandar").textContent="Preparando PDF...";try{const [a,f]=[await pdfAluno(p),await pdfFicha(p)];if(v!=vez)return;file=new File([a],arquivo(p),{type:"application/pdf"});const g=new File([f],arquivo(p,"ficha"),{type:"application/pdf"});urls.forEach(u=>URL.revokeObjectURL(u));urls=[URL.createObjectURL(file),URL.createObjectURL(g)];$("ver").href=urls[0];$("ficha").href=urls[1];$("mandar").disabled=false;$("mandar").textContent="Enviar PDF para o aluno"}catch(e){if(v==vez)$("mandar").textContent="Erro ao gerar. Recarregue a página."}};
- pinta();$("objetivo").value=p.obj;$("dias").value=p.dias;$("refs").value=p.refs;$("manut").value=p.manut;$("aj").value=p.aj[1];
- let n=String(A.fone||"").replace(/\D/g,"");if(n.length<12)n="55"+n;$("zap").href="https://wa.me/"+n+"?text="+encodeURIComponent("Oi, "+p.primeiro+"! Aqui é o Luis Gomes, personal. Sua orientação de treino e seu direcionamento alimentar estão prontos.");
- const muda=e=>{const i=e.target.id,v=e.target.value.trim();if(i=="objetivo"){O.objetivo=v;delete O.aj}else if(i=="aj")O.aj=+v;else if(i=="gramas")O.gramas=v=="1";else if(i=="manut"){const k=+v.replace(/\D/g,"");if(k>=1000&&k<=6000)O.manut=k;else delete O.manut}else if(i=="dias"||i=="refs"){O[i]=+v}else O[i]=v;pinta();if(i=="objetivo"||i=="dias"){$("aj").value=p.aj[1];if(!O.manut)$("manut").value=p.manut}$("mandar").disabled=true;clearTimeout(t);t=setTimeout(gera,450)};
+ pinta();$("objetivo").value=p.obj;const chips=(i,c)=>{const b=$(i);b.replaceChildren(...["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map((d,k)=>{const x=document.createElement("button");x.type="button";x.textContent=d;x.setAttribute("aria-pressed",p[c].includes(k));x.onclick=()=>{let l=p[c].includes(k)?p[c].filter(y=>y!=k):[...p[c],k].sort();if(c=="qd"&&!l.length)return;O[c]=l;refaz(true);chips(i,c)};return x}))};
+ const refaz=m=>{pinta();if(m){$("aj").value=p.aj[1];if(!O.manut)$("manut").value=p.manut}$("mandar").disabled=true;clearTimeout(t);t=setTimeout(gera,450)};chips("dT","qd");chips("dC","cam");$("refs").value=p.refs;$("manut").value=p.manut;$("aj").value=p.aj[1];
+ let n=String(A.fone||"").replace(/\D/g,"");if(n.length<12)n="55"+n;$("zap").href="https://wa.me/"+n+"?text="+encodeURIComponent("Oi, "+p.primeiro+"! Aqui é o Luis Gomes, personal. Sua orientação de treino e sua sugestão alimentar estão prontas.");
+ const muda=e=>{const i=e.target.id,v=e.target.value.trim();if(i=="objetivo"){O.objetivo=v;delete O.aj}else if(i=="aj")O.aj=+v;else if(i=="gramas")O.gramas=v=="1";else if(i=="manut"){const k=+v.replace(/\D/g,"");if(k>=1000&&k<=6000)O.manut=k;else delete O.manut}else if(i=="refs")O.refs=+v;else O[i]=v;refaz(i=="objetivo")};
  $("tudo").addEventListener("input",muda);gera();
  $("mandar").onclick=async()=>{if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch{}}else{const a=document.createElement("a");a.href=urls[0];a.download=file.name;a.click()}}}
 addEventListener("hashchange",()=>location.reload());
