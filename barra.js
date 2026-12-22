@@ -44,8 +44,8 @@ export async function iniciar(box, marca, n = 0) {
     vg += (.25 - vg) * dt * 1.5; if (!calm) giro -= vg * dt; if (px === null) { vy *= .94; yaw += vy; yaw *= .985 }
     g.rotation.y = -.62 + yaw + (calm ? 0 : Math.sin(t * .5) * .07); g.rotation.x = .16;
     const d = Math.max(7.6, 6.6 / Math.min(1, cam.aspect) * .98), hh = Math.tan(16 * Math.PI / 180) * d, hw = hh * cam.aspect, z = sai ? cl((n - sai) / 520) : 0, e = z * z * z;
-    // barra menor, atrás e à direita da foto
-    const es = Math.min(hh * .5, hw * .42) / 1.75; g.scale.setScalar(es); g0.x = Math.min(hw * .56, hw - 1.9 * es); g0.y = hh * .3; g.position.set(g0.x, g0.y, 0);
+    // anilha e foto do mesmo tamanho, lado a lado (mesma conta do --D no index.html)
+    const es = Math.min(hh * .5, hw * (innerWidth < 900 ? .42 : .36)) / 1.75; g.scale.setScalar(es); g0.x = 1.54 * es; g0.y = 0; g.position.set(g0.x, g0.y, 0);
     cam.position.set(g0.x * e, g0.y * e, d * (1 - e) + 1.2 * es * e); cam.lookAt(g0.x * e, g0.y * e, 0); g.rotation.y *= 1 - e; g.rotation.x *= 1 - e;
     r.render(s, cam) }
   const loop = n => { raf = 0; if (!on || document.hidden) return; quadro(n); if (!calm) raf = requestAnimationFrame(loop) };

@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icone.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luisgomespersonal.github.io/">
-<meta property="og:image" content="https://luisgomespersonal.github.io/capa.jpg?v=13">
+<meta property="og:image" content="https://luisgomespersonal.github.io/capa.jpg?v=15">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preload" href="luis.webp" as="image">
 <link rel="preload" href="s800.woff2" as="font" type="font/woff2" crossorigin>
@@ -42,14 +42,14 @@ button{cursor:pointer;color:inherit;touch-action:manipulation}
 #capa{transition:opacity .3s .24s}#capa.sai{opacity:0}#capa.sai .tela>*:not(.palco),#capa.sai .como{opacity:0;transition:opacity .2s}
 .lg{display:flex;align-items:center;gap:14px;animation:lado .7s .1s cubic-bezier(.2,.8,.3,1) backwards;--v:-24px}
 .lg svg:first-child{height:58px;width:auto}.lg svg:last-child{width:min(210px,56vw);height:auto}
-.palco{flex:1 1 270px;min-height:250px;margin:4px -20px 0;position:relative;touch-action:pan-y;cursor:grab;--x:0;--y:0;container-type:size}
+.palco{flex:1 1 165px;min-height:165px;margin:4px -20px 0;position:relative;touch-action:pan-y;cursor:grab;--x:0;--y:0;--D:min(50cqh,42cqw);container-type:size}
 .palco canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
-.luz{position:absolute;inset:-12% 0;background:radial-gradient(min(56cqh,40cqw) circle at calc(46% + var(--x)*10%) calc(52% + var(--y)*12%),#ff7a1a42,#ff7a1a00);pointer-events:none}
-.disco{position:absolute;right:3%;top:6%;height:min(46cqh,36cqw);aspect-ratio:1;animation:gira 14s linear infinite;pointer-events:none;opacity:0;transition:opacity .4s}.sem3d .disco{opacity:1}
+.luz{position:absolute;inset:-12% 0;background:radial-gradient(min(56cqh,40cqw) circle at calc(50% + var(--x)*10%) calc(50% + var(--y)*12%),#ff7a1a42,#ff7a1a00);pointer-events:none}
+.disco{position:absolute;left:calc(50% - var(--D)*.06);top:calc(50% - var(--D)*.5);height:var(--D);aspect-ratio:1;animation:gira 14s linear infinite;pointer-events:none;opacity:0;transition:opacity .4s}.sem3d .disco{opacity:1}
 @keyframes gira{to{transform:rotate(360deg)}}
-.eu{position:absolute;height:min(96cqh,74cqw);aspect-ratio:1;left:calc(43% - min(96cqh,74cqw)/2);bottom:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.3,1);transform:perspective(900px) rotateY(calc(var(--x)*9deg)) rotateX(calc(var(--y)*-7deg));animation:surge .9s .15s cubic-bezier(.2,.9,.3,1) backwards}
+.eu{position:absolute;height:calc(var(--D)*.96);aspect-ratio:1;left:calc(50% - var(--D)*.94);top:calc(50% - var(--D)*.5);pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.3,1);transform:perspective(900px) rotateY(calc(var(--x)*9deg)) rotateX(calc(var(--y)*-7deg));animation:surge .9s .15s cubic-bezier(.2,.9,.3,1) backwards}
 @keyframes surge{from{opacity:0;transform:translateY(40px) scale(.92)}}
-.eu::before{content:"";position:absolute;inset:11% 5.5% 0;border-radius:50%;background:linear-gradient(200deg,#46464d,#17171a 62%);box-shadow:0 0 0 2px #0b0b0c,0 0 0 5px var(--or)}
+.eu::before{content:"";position:absolute;inset:11% 5.5% 0;border-radius:50%;background:linear-gradient(200deg,#46464d,#17171a 62%);box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px var(--or)}
 .eu img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:radial-gradient(circle farthest-side at 50% 55.5%,#000 79.9%,#0000 80.3%),linear-gradient(#000 55%,#0000 55%);mask:radial-gradient(circle farthest-side at 50% 55.5%,#000 79.9%,#0000 80.3%),linear-gradient(#000 55%,#0000 55%);-webkit-mask-size:100% 100%;transition:transform .6s cubic-bezier(.2,.8,.3,1);transform:translate(calc(var(--x)*9px),calc(var(--y)*6px))}
 .imp{position:absolute;border:2px solid var(--or);border-radius:50%;width:20px;height:20px;margin:-10px;pointer-events:none;animation:imp .8s ease-out forwards}
 @keyframes imp{to{transform:scale(14);opacity:0}}
@@ -66,7 +66,7 @@ button{cursor:pointer;color:inherit;touch-action:manipulation}
 .como small{text-align:left!important}
 .top .mk{position:absolute;left:50%;transform:translateX(-50%);height:30px;width:auto}.top{position:relative}
 @media(hover:hover){.op:hover{border-color:var(--or)}.op:not([aria-pressed=true]):hover{background:#232327}.b:hover{background:#ff8f3d}.g:hover{background:var(--card)}}
-@media(min-width:900px){#capa{max-width:1160px}.tela{display:grid;grid-template:auto 1fr auto auto auto 1fr/minmax(0,1fr) minmax(0,1.1fr);column-gap:48px}.tela>*{grid-column:1}.lg{grid-row:1}.lg svg:first-child{height:84px}.lg svg:last-child{width:290px}#capa h1{grid-row:3;font-size:76px}#capa .d{grid-row:4;font-size:19px}.fim{grid-row:5;max-width:380px}#capa .palco{grid-column:2;grid-row:1/7;margin:0}#capa .eu{bottom:calc(50% - min(96cqh,74cqw)/2)}.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}.como h2,.como small{grid-column:1/-1}.como div{border:0}}
+@media(min-width:900px){.palco{--D:min(50cqh,36cqw)}#capa{max-width:1160px}.tela{display:grid;grid-template:auto 1fr auto auto auto 1fr/minmax(0,1fr) minmax(0,1.1fr);column-gap:48px}.tela>*{grid-column:1}.lg{grid-row:1}.lg svg:first-child{height:84px}.lg svg:last-child{width:290px}#capa h1{grid-row:3;font-size:76px}#capa .d{grid-row:4;font-size:19px}.fim{grid-row:5;max-width:380px}#capa .palco{grid-column:2;grid-row:1/7;margin:0}.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}.como h2,.como small{grid-column:1/-1}.como div{border:0}}
 .esp{text-wrap:balance;font-size:14.5px;line-height:1.3;color:#ffb27a;font-weight:600;margin-top:9px;position:relative}
 @media(min-width:900px){.esp{grid-row:2;align-self:start;font-size:17px}}
 /* barra de progresso */
@@ -232,7 +232,7 @@ pc.addEventListener("pointerdown",e=>{segue(e);const c=pc.getBoundingClientRect(
 // a barra 3D carrega depois que a página já está pronta para uso
 // se falhar (internet lenta, celular sem memória), mostra a anilha simples e tenta a 3D de novo
 let vezes=0,ligando=false;
-const liga=()=>{if(cena||ligando||vezes>4)return;ligando=true;const n=vezes++;import("./barra.js?v=14"+(n?"&r="+n:"")).then(m=>m.iniciar(pc,"LUIS GOMES PERSONAL TRAINER",n)).then(c=>{cena=c;pc.classList.remove("sem3d");if($("capa").hidden&&!ok)c.para()}).catch(()=>{pc.querySelectorAll("canvas").forEach(c=>c.remove());pc.classList.add("sem3d");setTimeout(liga,1500*(n+1))}).finally(()=>ligando=false)};
+const liga=()=>{if(cena||ligando||vezes>4)return;ligando=true;const n=vezes++;import("./barra.js?v=15"+(n?"&r="+n:"")).then(m=>m.iniciar(pc,"LUIS GOMES PERSONAL TRAINER",n)).then(c=>{cena=c;pc.classList.remove("sem3d");if($("capa").hidden&&!ok)c.para()}).catch(()=>{pc.querySelectorAll("canvas").forEach(c=>c.remove());pc.classList.add("sem3d");setTimeout(liga,1500*(n+1))}).finally(()=>ligando=false)};
 pc.addEventListener("caiu",()=>{cena=null;pc.querySelectorAll("canvas").forEach(c=>c.remove());pc.classList.add("sem3d");setTimeout(liga,1200)});
 addEventListener("online",liga);document.addEventListener("visibilitychange",()=>{if(!document.hidden)liga()});
 // na anilha simples, arrastar também gira
