@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luis Gomes Personal | Plano direcionado ao seu objetivo</title>
+<meta name="description" content="Responda em poucos minutos para montar seu planejamento de treino e guia alimentar.">
+<meta property="og:title" content="Plano direcionado ao seu objetivo">
+<meta property="og:description" content="Luis Gomes Personal. Responda tocando nas opções, leva poucos minutos.">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0b0c'/><path d='M3 16h26M8 9v14M12 6v20M20 6v20M24 9v14' stroke='%23ff7a1a' stroke-width='3' stroke-linecap='round'/></svg>">
+<link rel="preload" href="s800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Saira Condensed";font-weight:600;src:url(s600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Saira Condensed";font-weight:800;src:url(s800.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#1a1a1d;--line:#34343a;--ink:#f6f4f1;--dim:#b3afa9;--or:#ff7a1a;--dk:#1b0d02}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
+h1,h2,.b,.nm{font-family:"Saira Condensed","Arial Narrow",sans-serif}
+h1{font-weight:800;font-size:clamp(46px,14vw,68px);line-height:.95;margin:0 0 16px;text-wrap:balance}
+h2{font-weight:800;font-size:34px;line-height:1.08;margin:0;text-wrap:balance}
+h2:focus{outline:none}
+p{margin:0}
+.d{color:var(--dim)}
+main,header{width:100%;max-width:560px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.b{border:0;border-radius:14px;background:var(--or);color:var(--dk);font-weight:800;font-size:23px;line-height:1.1;padding:17px 22px;width:100%;text-align:center;text-decoration:none;display:block}
+.b:active{background:#ff9549}.b:disabled{background:#4a3320;color:#cbb7a6}
+.g{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.g:active{background:var(--card)}
+/* capa */
+#capa{min-height:100svh;display:flex;flex-direction:column;padding-block:max(20px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-bottom));max-width:560px;transition:opacity .3s .22s}
+#capa.sai{opacity:0}#capa.sai>*:not(.palco){opacity:0;transition:opacity .2s}
+.nm{font-weight:800;font-size:30px;line-height:1}.nm span{color:var(--or)}
+.palco{flex:1 1 260px;min-height:230px;margin:6px -20px 0;position:relative;touch-action:pan-y;cursor:grab}
+.palco canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.palco::before{content:"";position:absolute;inset:8% 4%;background:radial-gradient(closest-side,#ff7a1a3d,#ff7a1a00)}
+.palco>svg{position:absolute;inset:6% 0;margin:auto;height:88%;max-width:100%}
+#capa h1{font-size:clamp(42px,12.4vw,62px);margin-bottom:12px}
+#capa .d{margin-bottom:20px;max-width:36ch}
+#capa small{display:block;color:var(--dim);font-size:14px;margin-top:12px;text-align:center}
+@media(min-width:900px){#capa{max-width:1140px;display:grid;grid-template:auto 1fr auto auto auto 1fr/minmax(0,1fr) minmax(0,1.15fr);column-gap:40px}#capa>*{grid-column:1}.nm{grid-row:1}#capa h1{grid-row:3;font-size:76px}#capa .d{grid-row:4;font-size:19px}#capa .fim{grid-row:5;max-width:380px}#capa .palco{grid-column:2;grid-row:1/7;margin:0}}
+/* barra de progresso */
+header{position:sticky;top:0;background:var(--bg);padding-top:max(12px,env(safe-area-inset-top));padding-bottom:10px;z-index:2}
+.top{display:flex;align-items:center;gap:12px}
+.bk{background:none;border:0;padding:10px 12px 10px 0;min-height:44px;font-weight:600}
+.sec{margin-left:auto;color:var(--dim);font-size:15px}
+.bar{height:34px;position:relative;display:flex;align-items:center;gap:6px;padding-inline:26px}
+.bar::before{content:"";position:absolute;inset:15px 0;background:#4b4b52;border-radius:3px}
+.bar i{flex:1;height:14px;border-radius:4px;background:#2a2a2f;position:relative;overflow:hidden}
+.bar i:nth-child(odd){height:22px}.bar i:nth-child(3),.bar i:nth-child(4){height:32px}
+.bar b{position:absolute;inset:0;background:var(--or);transform-origin:left;transform:scaleX(0);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.bar i{transition:box-shadow .3s}.bar i.ok{box-shadow:0 0 16px #ff7a1a66}
+@keyframes sobe{from{opacity:0;transform:translateY(18px)}}
+@keyframes lado{from{opacity:0;transform:translateX(var(--v,28px))}}
+#q>h2,#q>.d,#q>.f{animation:lado .32s cubic-bezier(.2,.8,.3,1) backwards}
+.op{animation:sobe .34s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*32ms + 40ms);position:relative;overflow:hidden;transition:transform .15s,background .2s .06s,border-color .2s}
+.op:active{transform:scale(.975)}.op>*{position:relative}
+.on{position:absolute!important;border-radius:50%;background:#ffb27a;transform:translate(-50%,-50%) scale(0);width:30px;height:30px;animation:onda .5s ease-out forwards;pointer-events:none}
+@keyframes onda{to{transform:translate(-50%,-50%) scale(26);opacity:0}}
+/* pergunta */
+#q{padding-block:18px 130px}
+#q .d{margin-top:8px}
+.ops{display:grid;gap:10px;margin-top:22px}
+.op{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:58px;text-align:left;display:flex;align-items:center;gap:13px;font-weight:600;width:100%}
+.op small{display:block;font-weight:400;color:var(--dim);font-size:15px}
+.op::before{content:"";flex:none;width:22px;height:22px;border:2px solid #77747a;border-radius:50%}
+.mul .op::before{border-radius:6px}
+.op[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--dk)}
+.op[aria-pressed=true] small{color:#3b1d05}
+.op[aria-pressed=true]::before{border-color:var(--dk);background:var(--dk);box-shadow:inset 0 0 0 4px var(--or)}
+.nums{grid-template-columns:repeat(5,minmax(0,1fr))}.nums .op{justify-content:center;padding:14px 4px;font-size:24px}.nums .op::before{display:none}
+.f{display:flex;align-items:center;gap:12px;margin-top:22px}
+input,textarea{width:100%;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:16px;font-size:21px;min-height:60px}
+textarea{min-height:120px;font-size:18px;resize:vertical}
+input:focus,textarea:focus{background:#fff;color:#111;border-color:var(--or);outline:3px solid #ff7a1a66;caret-color:var(--or)}
+input::placeholder,textarea::placeholder{color:#8d8a8f}
+.num input{max-width:170px;font-size:34px;font-weight:700;text-align:center}
+.er{color:#ffb27a;font-weight:600;margin-top:14px;min-height:1.4em}
+.ft{position:fixed;inset:auto 0 0;background:linear-gradient(#0b0b0c00,var(--bg) 30%);padding:26px 0 max(18px,env(safe-area-inset-bottom))}
+.ft div{max-width:560px;margin:0 auto;padding-inline:20px}
+/* revisão */
+dl{margin:20px 0 0}
+.r{display:flex;width:100%;gap:14px;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;text-align:left;justify-content:space-between;align-items:baseline}
+.r span:first-child{color:var(--dim);font-size:15px;flex:0 0 42%}.r span:last-child{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.ck{display:flex;gap:13px;align-items:flex-start;margin-top:22px;background:var(--card);border-radius:14px;padding:16px;font-size:15.5px}
+.ck input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--or);margin:0;padding:0}
+.st{display:grid;gap:14px;margin-top:22px}
+.fx{position:static;padding:14px 0 0;background:none}.fx div{padding:0}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="capa">
+<p class="nm">Luis Gomes <span>Personal</span></p>
+<div class="palco" id="palco" aria-hidden="true"><svg viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="205" fill="#ff7a1a"/><circle cx="210" cy="210" r="182" fill="none" stroke="#0b0b0c" stroke-width="5"/><g fill="#0b0b0c"><path d="M210 52a158 158 0 0 1 137 79l-68 39a79 79 0 0 0-69-39z"/><path d="M347 289a158 158 0 0 1-137 79v-79a79 79 0 0 0 69-39z"/><path d="M73 289a158 158 0 0 1 0-158l68 39a79 79 0 0 0 0 80z"/></g><circle cx="210" cy="210" r="52" fill="#0b0b0c"/><circle cx="210" cy="210" r="30" fill="#d9d6d2"/><circle cx="210" cy="210" r="19" fill="#8e8b88"/></svg></div>
+<h1>Plano direcionado ao seu objetivo</h1>
+<p class="d">Distribuição semanal de treino e guia alimentar, montados a partir das suas respostas.</p>
+<div class="fim"><button class="b" id="go">Começar avaliação</button>
+<small>Cerca de 4 minutos, quase tudo só tocando</small></div>
+</main>
+<header hidden><div class="top"><button class="bk" id="bk" type="button">‹ Voltar</button><span class="sec" id="sec"></span></div><div class="bar" id="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100"></div></header>
+<main id="q" hidden></main>
+<script>
+{
+// ===== CONFIGURAÇÃO: troque aqui se mudar de e-mail ou telefone =====
+const EMAIL = "Personalluishenrique@gmail.com";
+const WHATS = "5562992717887";
+// =====================================================================
+const SEC=["Você","Seu corpo","Seu treino","Sua comida","Sua rotina","Sua saúde"];
+// t: txt | tel | num | um (escolhe 1) | var (várias) | area ; se: só aparece quando a condição vale
+const Q=[
+{s:0,id:"nome",r:"Nome completo",p:"Qual é o seu nome completo?",t:"txt",ac:"name"},
+{s:0,id:"fone",r:"WhatsApp",p:"Qual é o seu WhatsApp?",d:"Com DDD, para eu te devolver o planejamento.",t:"tel"},
+{s:0,id:"sexo",r:"Sexo",p:"Qual é o seu sexo?",t:"um",o:["Mulher","Homem"]},
+{s:0,id:"idade",r:"Idade",p:"Quantos anos você tem?",t:"num",u:"anos",min:12,max:95},
+{s:0,id:"resp",r:"Responsável",p:"Qual é o nome do seu responsável?",d:"Como você é menor de 18 anos, responda junto com ele.",t:"txt",se:a=>+a.idade<18},
+{s:0,id:"peso",r:"Peso",p:"Quanto você pesa?",d:"Pode ser aproximado.",t:"num",u:"kg",min:30,max:300,dec:1},
+{s:0,id:"altura",r:"Altura",p:"Qual é a sua altura?",d:"Em centímetros. Exemplo: 1,70 m é 170.",t:"num",u:"cm",min:120,max:220},
+{s:1,id:"objetivo",r:"Objetivo",p:"O que você mais quer agora?",t:"um",o:["Reduzir gordura","Ganhar massa muscular","Os dois: reduzir gordura e ganhar massa","Saúde e disposição"]},
+{s:1,id:"musculo",r:"Músculo",p:"Quanto músculo você sente que tem?",d:"Pense só no músculo. A gordura vem na próxima.",t:"um",o:[["Pouco músculo","Braços e pernas finos ou sem firmeza"],["Músculo mediano","Já tem alguma forma"],["Muito músculo","Todo mundo percebe que você treina"]]},
+{s:1,id:"gordura",r:"Gordura",p:"E de gordura, como você se vê?",t:"um",o:[["Pouca gordura","Corpo mais seco"],["Gordura localizada","Só em algumas regiões"],["Muita gordura","No corpo todo"]]},
+{s:1,id:"onde",r:"Onde tem gordura",p:"Em quais regiões?",t:"var",o:["Barriga","Lateral da cintura","Costas","Braços","Quadril e glúteos","Coxas","Peito"],se:a=>a.gordura=="Gordura localizada"},
+{s:2,id:"nivel",r:"Treino hoje",p:"Como está o seu treino hoje?",t:"um",o:[["Nunca treinei",""],["Estou parado(a)","Já treinei, mas parei"],["Iniciante","Treino há pouco tempo"],["Intermediário","Treino direto e conheço os exercícios"],["Avançado","Anos de treino sem parar"]]},
+{s:2,id:"tempo",r:"Tempo de treino",p:"Somando tudo, quanto tempo você já treinou?",t:"um",o:["Menos de 6 meses","De 6 meses a 2 anos","De 2 a 5 anos","De 5 a 10 anos","Mais de 10 anos"],se:a=>a.nivel!="Nunca treinei"},
+{s:2,id:"dias",r:"Dias por semana",p:"Quantos dias por semana você consegue treinar?",d:"Conte só o que dá para cumprir até em semana corrida.",t:"um",n:1,o:["2","3","4","5","6"]},
+{s:2,id:"hora",r:"Horário do treino",p:"Em que horário você treina ou quer treinar?",t:"um",o:["Cedo, das 5h às 8h","Manhã, das 8h às 12h","Tarde, das 12h às 18h","Noite, depois das 18h","Muda todo dia"]},
+{s:2,id:"dura",r:"Tempo por treino",p:"Quanto tempo você tem por treino?",t:"um",o:["Até 45 minutos","Cerca de 1 hora","Mais de 1 hora"]},
+{s:2,id:"local",r:"Local",p:"Onde você vai treinar?",t:"um",o:["Academia","Academia do condomínio","Em casa","Ao ar livre"]},
+{s:3,id:"refs",r:"Refeições por dia",p:"Quantas refeições por dia você quer fazer?",t:"um",o:[["3 refeições","Café, almoço e janta"],["4 refeições","Com um lanche à tarde"],["5 refeições","Porções menores, mais vezes"],["Você me indica",""]]},
+{s:3,id:"prat",r:"Estilo de comida",p:"Como você prefere a comida do dia a dia?",t:"um",o:[["Bem simples","Poucos alimentos, quase tudo igual"],["Um pouco de variedade","Duas opções por refeição"],["Bem variada","Diferente todo dia"]]},
+{s:3,id:"prot",r:"Proteínas que come",p:"Quais destes você come numa boa?",t:"var",o:["Frango","Carne vermelha","Ovos","Peixe","Carne de porco","Leite, iogurte e queijo"],x:1},
+{s:3,id:"carb",r:"Carboidratos que come",p:"E destes, quais você quer no dia a dia?",t:"var",o:["Arroz","Feijão","Pão","Cuscuz ou tapioca","Batata ou mandioca","Macarrão","Aveia","Frutas"],x:1},
+{s:3,id:"verd",r:"Verduras e legumes",p:"Você come verduras e legumes?",t:"um",o:["Todo dia","Às vezes","Quase nunca"]},
+{s:3,id:"whey",r:"Whey",p:"Você usa whey protein?",t:"um",o:["Já uso","Não uso, mas topo usar","Não quero usar"]},
+{s:3,id:"restr",r:"Alergia ou restrição",p:"Tem alergia ou restrição com comida?",t:"var",o:["Não tenho","Lactose","Glúten","Ovo","Amendoim ou castanhas","Frutos do mar","Sou vegetariano(a)","Sou vegano(a)"],x:1},
+{s:3,id:"nao",r:"Não come",p:"Tem alguma comida que você não come de jeito nenhum?",t:"area",opt:1,ph:"Exemplo: fígado, jiló"},
+{s:4,id:"trab",r:"Trabalho",p:"Como é o seu dia de trabalho ou estudo?",t:"um",o:["Quase todo sentado(a)","Boa parte em pé ou andando","Trabalho pesado"]},
+{s:4,id:"sono",r:"Sono",p:"Quantas horas você dorme por noite?",t:"um",o:["Menos de 5 horas","De 5 a 6 horas","De 7 a 8 horas","Mais de 8 horas"]},
+{s:4,id:"agua",r:"Água",p:"Quanta água você bebe por dia?",t:"um",o:["Menos de 1 litro","De 1 a 2 litros","Mais de 2 litros"]},
+{s:4,id:"alc",r:"Bebida alcoólica",p:"Você bebe álcool?",t:"um",o:["Não bebo","De vez em quando","Todo fim de semana","Mais de 2 vezes por semana"]},
+{s:5,id:"dor",r:"Dor ou lesão",p:"Sente dor ou tem lesão em algum lugar?",t:"var",o:["Não tenho","Ombro","Coluna ou lombar","Joelho","Quadril","Punho ou cotovelo","Tornozelo ou pé"],x:1},
+{s:5,id:"doen",r:"Problema de saúde",p:"Tem algum problema de saúde?",t:"var",o:["Não tenho","Pressão alta","Diabetes","Colesterol alto","Coração","Rins","Tireoide","Asma"],x:1},
+{s:5,id:"parq",r:"Dor no peito ou tontura",p:"Já sentiu dor no peito, tontura ou desmaio fazendo esforço?",t:"um",o:["Não","Sim"]},
+{s:5,id:"rem",r:"Usa remédio",p:"Toma algum remédio todo dia?",t:"um",o:["Não","Sim"]},
+{s:5,id:"quais",r:"Quais remédios",p:"Quais remédios?",t:"area",ph:"Escreva os nomes",se:a=>a.rem=="Sim"},
+{s:5,id:"grav",r:"Gravidez",p:"Você está grávida ou amamentando?",t:"um",o:["Não","Estou grávida","Estou amamentando"],se:a=>a.sexo=="Mulher"},
+{s:5,id:"obs",r:"Observação",p:"Quer me contar mais alguma coisa?",d:"Rotina, dificuldade, algo que já tentou. Se não quiser, é só continuar.",t:"area",opt:1}
+];
+const $=i=>document.getElementById(i),K="avaliacao-v1",NAO="Não tenho";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+let cena=null,ida=1,A={},at=0,rev=false,ok=false,sending=false;
+try{A=JSON.parse(sessionStorage.getItem(K))||{}}catch{}
+const save=()=>{try{sessionStorage.setItem(K,JSON.stringify(A))}catch{}};
+const L=()=>Q.filter(q=>!q.se||q.se(A));
+const val=q=>{let v=A[q.id];if(q.t=="var"){v=[...(v||[])];if((A[q.id+"_x"]||"").trim())v.push("Outro: "+A[q.id+"_x"].trim());return v.join(", ")}v=(v||"").trim();return v&&q.u?v+" "+q.u:v};
+const perfil=()=>{const m={"Pouco músculo":"pouco músculo","Músculo mediano":"músculo mediano","Muito músculo":"musculoso(a)"}[A.musculo],g={"Pouca gordura":"pouca gordura","Gordura localizada":"gordura localizada","Muita gordura":"muita gordura"}[A.gordura];return m+", com "+g};
+$("bar").innerHTML=SEC.map(()=>"<i><b></b></i>").join("");
+function prog(n){const l=L(),c=n<l.length?l[n].s:6;[...$("bar").querySelectorAll("b")].forEach((b,i)=>{const f=l.filter(q=>q.s==i),d=n-l.indexOf(f[0]);b.style.transform="scaleX("+(i<c?1:i>c?0:d/f.length)+")";b.parentNode.classList.toggle("ok",i<c)});$("bar").setAttribute("aria-valuenow",Math.round(n/l.length*100));$("sec").textContent=c<6?SEC[c]+" · "+(n+1)+" de "+l.length:"Conferir"}
+function foco(){scrollTo(0,0);const h=$("q").querySelector("h2");h.tabIndex=-1;h.focus({preventScroll:true})}
+function show(){
+ $("capa").hidden=true;$("q").hidden=false;document.querySelector("header").hidden=ok;
+ if(ok)return fim();
+ const l=L();if(at>=l.length)return conf();
+ prog(at);const q=l[at],v=A[q.id];let h="<h2>"+q.p+"</h2>"+(q.d?'<p class="d">'+q.d+"</p>":"")+(q.t=="var"?'<p class="d">Pode marcar mais de uma.</p>':"");
+ if(q.o)h+='<div class="ops '+(q.t=="var"?"mul":"")+(q.n?" nums":"")+'">'+q.o.map((o,i)=>{const [a,b]=[].concat(o),s=q.t=="var"?(v||[]).includes(a):v==a;return '<button type="button" class="op" style="--i:'+i+'" data-v="'+esc(a)+'" aria-pressed="'+s+'"><span>'+a+(b?"<small>"+b+"</small>":"")+"</span></button>"}).join("")+"</div>";
+ if(q.x)h+='<div class="f"><input id="x" maxlength="120" aria-label="Outro" placeholder="Outro? Escreva aqui" value="'+esc(A[q.id+"_x"]||"")+'"></div>';
+ if(q.t=="num")h+='<div class="f num"><input id="i" inputmode="'+(q.dec?"decimal":"numeric")+'" maxlength="6" autocomplete="off" aria-label="'+q.p+'" value="'+esc(v||"")+'"><strong>'+q.u+"</strong></div>";
+ if(q.t=="txt"||q.t=="tel")h+='<div class="f"><input id="i" type="'+(q.t=="tel"?"tel":"text")+'" maxlength="100" autocomplete="'+(q.t=="tel"?"tel-national":q.ac||"off")+'" aria-label="'+q.p+'" placeholder="'+(q.t=="tel"?"62 99999-9999":"Toque para escrever")+'" value="'+esc(v||"")+'"></div>';
+ if(q.t=="area")h+='<div class="f"><textarea id="i" maxlength="400" aria-label="'+q.p+'" placeholder="'+(q.ph||"Toque para escrever")+'">'+esc(v||"")+"</textarea></div>";
+ h+='<p class="er" id="er" role="alert"></p>';
+ if(q.t!="um"||rev||v)h+='<div class="ft"><div><button class="b" id="nx" type="button">'+(rev?"Pronto":"Continuar")+"</button></div></div>";
+ $("q").style.setProperty("--v",ida*28+"px");$("q").innerHTML=h;foco();
+ $("q").querySelectorAll(".op").forEach(b=>b.onclick=e=>{
+  const x=b.dataset.v,c=b.getBoundingClientRect(),w=document.createElement("i");w.className="on";w.style.left=(e.clientX?e.clientX-c.left:30)+"px";w.style.top=(e.clientY?e.clientY-c.top:30)+"px";b.prepend(w);setTimeout(()=>w.remove(),520);try{navigator.vibrate?.(8)}catch{}
+  if(q.t=="um"){if(A[q.id]!=x)A[q.id]=x;save();$("q").querySelectorAll(".op").forEach(o=>o.setAttribute("aria-pressed",o==b));$("q").querySelectorAll(".op").forEach(o=>o.disabled=true);setTimeout(next,260);return}
+  let s=A[q.id]||[];s=s.includes(x)?s.filter(y=>y!=x):x==NAO?[x]:[...s.filter(y=>y!=NAO),x];
+  if(x==NAO&&s.includes(x)){A[q.id+"_x"]="";if($("x"))$("x").value=""}
+  A[q.id]=s;save();$("er").textContent="";$("q").querySelectorAll(".op").forEach(o=>o.setAttribute("aria-pressed",s.includes(o.dataset.v)))});
+ if($("i")){$("i").oninput=()=>{A[q.id]=$("i").value;save();$("er").textContent=""};if(q.t!="area")$("i").onkeydown=e=>{if(e.key=="Enter")check(q)}}
+ if($("x")){$("x").oninput=()=>{A[q.id+"_x"]=$("x").value;if($("x").value.trim()&&(A[q.id]||[]).includes(NAO)){A[q.id]=[];$("q").querySelectorAll(".op").forEach(o=>o.setAttribute("aria-pressed",false))}save();$("er").textContent=""};$("x").onkeydown=e=>{if(e.key=="Enter")check(q)}}
+ if($("nx"))$("nx").onclick=()=>check(q)
+}
+function falta(q){
+ const v=val(q);if(q.opt)return"";
+ if(!v)return q.o?"Marque uma opção para continuar.":"Preencha para continuar.";
+ if(q.id=="nome"&&v.split(/\s+/).length<2)return"Escreva nome e sobrenome.";
+ if(q.t=="tel"){const n=v.replace(/\D/g,"");if(n.length<10||n.length>13)return"Confira o número, com DDD."}
+ if(q.t=="num"){let n=A[q.id].trim().replace(",",".");if(q.id=="altura"&&/^[12]\.\d{1,2}$/.test(n))n=String(Math.round(n*100));if(!/^\d+(\.\d+)?$/.test(n)||+n<q.min||+n>q.max)return"Digite um número entre "+q.min+" e "+q.max+".";A[q.id]=(q.dec?String(+n):String(Math.round(+n))).replace(".",",");save()}
+ return""}
+function check(q){const e=falta(q);if(e){$("er").textContent=e;return}next()}
+function next(){ida=1;const l=L();if(rev){const f=l.findIndex(q=>falta(q));at=f<0?l.length:f;if(f<0)rev=false}else at++;show()}
+$("bk").onclick=()=>{if(sending)return;ida=-1;if(rev){const q=L()[at];if(falta(q)){$("er").textContent=falta(q);return}rev=false;at=L().length;return show()}if(at==0){$("capa").hidden=false;$("q").hidden=true;document.querySelector("header").hidden=true;$("capa").classList.remove("sai");if(cena)$("capa").querySelector("h1").before($("palco")),cena.mostra({append(){}});return}at--;show()};
+$("go").onclick=()=>{const l=L(),f=l.findIndex(q=>q.opt?!(q.id in A):falta(q));at=Object.keys(A).length?(f<0?l.length:f):0;const ms=cena?cena.entra():0;if(ms)$("capa").classList.add("sai");$("go").disabled=true;setTimeout(()=>{$("go").disabled=false;cena?.para();show()},ms)};
+function linhas(){const r=L().map(q=>[q.r,val(q)||"-"]);const k=r.findIndex(x=>x[0]=="Gordura");r.splice(k+1,0,["Perfil",perfil()]);return r}
+function texto(){return"*AVALIAÇÃO: "+A.nome.trim()+"*\n\n"+linhas().map(([a,b])=>a+": "+b).join("\n")+"\n\nAutorizou o uso dos dados: sim"}
+const zap=()=>"https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto());
+function conf(){
+ prog(L().length);
+ $("q").innerHTML='<h2>Confira e envie</h2><p class="d">Toque em uma resposta para mudar.</p><div style="margin-top:18px">'+L().map((q,i)=>'<button type="button" class="r" data-i="'+i+'"><span>'+q.r+"</span><span>"+esc(val(q)||"-")+"</span></button>").join("")+'</div><label class="ck"><input type="checkbox" id="ck"><span>Autorizo o Luis Gomes a usar estas respostas, inclusive as de saúde, só para montar o meu planejamento. O envio passa pelo serviço de e-mail FormSubmit. Sei que o guia alimentar é uma orientação geral e não substitui nutricionista ou médico.</span></label><input id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px"><p class="er" id="er" role="alert"></p><div class="ft fx"><div><button class="b" id="env" type="button">Enviar para o Luis Gomes</button></div></div>';
+ foco();$("q").querySelectorAll(".r").forEach(b=>b.onclick=()=>{if(sending)return;at=+b.dataset.i;rev=true;show()});
+ $("env").onclick=enviar}
+async function enviar(){
+ if(sending)return;if(!$("ck").checked){$("er").textContent="Marque a autorização para enviar.";$("ck").focus();return}
+ if($("hp").value)return;
+ sending=true;$("env").disabled=true;$("env").textContent="Enviando...";$("er").textContent="";
+ const d={_subject:"Nova avaliação: "+A.nome.trim(),_template:"table"};linhas().forEach(([a,b])=>d[a]=b);d["Autorizou o uso dos dados"]="Sim";
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+ try{const r=await fetch("https://formsubmit.co/ajax/"+EMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d),signal:c.signal});const j=await r.json();window.__resposta=j;if(!r.ok||String(j.success)!="true")throw 0;ok=true;show()}
+ catch{$("er").textContent="O envio automático não funcionou. Toque no botão para mandar pelo WhatsApp.";const w=document.createElement("a");w.className="b";w.href=zap();w.target="_blank";w.rel="noopener";w.textContent="Enviar pelo WhatsApp";$("env").replaceWith(w)}
+ finally{clearTimeout(t);sending=false}}
+function fim(){
+ $("q").innerHTML='<div id="pf"></div><h2 style="font-size:46px">Recebido, '+esc(A.nome.trim().split(/\s+/)[0])+'!</h2><p style="margin-top:14px">Suas respostas foram enviadas. O Luis Gomes vai montar o seu planejamento e te chamar no WhatsApp.</p>'+(A.parq=="Sim"||A.grav=="Estou grávida"?'<p style="margin-top:14px;color:#ffb27a;font-weight:600">Pelo que você respondeu, converse com um médico antes de começar a treinar.</p>':"")+'<div class="st"><a class="b g" target="_blank" rel="noopener" href="'+zap()+'">Mandar também no WhatsApp</a></div>';
+ if(cena){$("pf").style.cssText="height:38vh;display:flex";cena.mostra($("pf"))}else $("pf").style.height="12vh";foco();try{sessionStorage.removeItem(K)}catch{}}
+// a barra 3D carrega depois que a página já está pronta para uso
+const liga=()=>import("./barra.js").then(m=>m.iniciar($("palco"),"LUIS GOMES PERSONAL")).then(c=>{cena=c;$("palco").querySelector("svg")?.remove();if($("capa").hidden)c.para()}).catch(()=>{$("palco").querySelector("canvas")?.remove()});
+if(document.readyState=="complete")liga();else addEventListener("load",liga)
+}
+</script>
+</body>
+</html>
