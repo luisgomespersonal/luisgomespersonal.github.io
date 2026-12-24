@@ -53,9 +53,9 @@ fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:600;padding:0}.dd
 <h2>Recado</h2><label style="margin-top:0">Recado para o aluno<small>Aparece na primeira página do PDF</small><textarea id="recado" maxlength="500"></textarea></label>
 </div></main>
 <div class="ft" id="ft" hidden><div><button class="b" id="mandar" disabled>Preparando PDF...</button><div class="s"><a class="b" id="ver" target="_blank">Ver do aluno</a><a class="b" id="ficha" target="_blank">Minha ficha</a><a class="b" id="zap" target="_blank" rel="noopener">Conversa</a></div></div></div>
-<script src="perguntas.js?v=18"></script>
+<script src="perguntas.js?v=19"></script>
 <script type="module">
-import {montar} from "./plano.js?v=18";import {pdfAluno,pdfFicha,arquivo} from "./pdf.js?v=18";
+import {montar} from "./plano.js?v=19";import {pdfAluno,pdfFicha,arquivo} from "./pdf.js?v=19";
 const $=i=>document.getElementById(i);let A,O={},p,file,vez=0,t,urls=[];
 let cortado=false,hist=null;
 const pega=t=>{const r=CURTO.abre(t);if(!r||!r.a||!r.a.nome||!r.a.peso||!r.a.altura||!r.a.idade)return null;cortado=r.cortado;hist=r.hist&&r.hist.length>1?r.hist:null;return r.a};

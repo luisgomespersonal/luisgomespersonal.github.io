@@ -1,7 +1,7 @@
 // Monta os dois PDFs: o do aluno (guia, sem gramas) e a ficha do personal (números, alertas e decisões).
-import { F } from "./alimentos.js?v=18";
-import { tot, qtd } from "./plano.js?v=18";
-import { dm } from "./evolucao.js?v=18";
+import { F } from "./alimentos.js?v=19";
+import { tot, qtd } from "./plano.js?v=19";
+import { dm } from "./evolucao.js?v=19";
 import * as LG from "./logo.js";
 const BK = "#0b0b0c", OR = "#ff7a1a", ORE = "#b34700", INK = "#1b1b1e", DIM = "#5f5f66", LN = "#dcdcdf", SF = "#f4f3f1", W = 595.28, H = 841.89, MX = 40, CW = W - 80;
 const ESP = "Especialista em Fisiologia Clínica na Reabilitação Física";

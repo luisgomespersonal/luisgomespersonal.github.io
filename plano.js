@@ -1,8 +1,8 @@
 // REGRAS DO PLANO. Entra: respostas do quiz. Sai: tudo que o PDF precisa.
 // Base: 5 a 12 séries por músculo, 2 a 3 vezes por semana; manutenção perto de 33 kcal/kg, testada
 // por 1 a 2 semanas; ajuste de 5 a 10%; proteína de 1,6 a 2,2 g/kg; gordura perto de 1 g/kg; resto em carboidrato.
-import { F } from "./alimentos.js?v=18";
-import { evolui, dias as entre, tempo } from "./evolucao.js?v=18";
+import { F } from "./alimentos.js?v=19";
+import { evolui, dias as entre, tempo } from "./evolucao.js?v=19";
 const num = v => parseFloat(String(v ?? "").replace(",", ".")) || 0;
 const r5 = x => Math.round(x / 5) * 5, r10 = x => Math.round(x / 10) * 10, lim = (x, a, b) => Math.max(a, Math.min(b, x));
 const sem = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();

@@ -56,7 +56,7 @@ const Q=[
 {s:2,dep:"dura",g2:1,opt:1,id:"camin",r:"Dias de caminhada",p:"Em quais dias você caminha?",d:"Se você não tem o hábito de caminhar, não marque nada e toque em Continuar.",t:"var",o:["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"]},
 // contato (lead): aparece logo no começo
 {s:0,dep:"nome",lead:1,id:"email",r:"E-mail",p:"Qual é o seu melhor e-mail?",t:"mail",ac:"email"},
-{s:0,dep:"fone",lead:1,id:"quer",r:"Aceita contato",p:"Posso te chamar para falar sobre consultoria de treino?",d:"Você recebe suas sugestões do mesmo jeito se marcar não.",t:"um",o:["Sim, pode chamar","Não, só quero as sugestões"]},
+{s:0,velha:1,se:a=>false,id:"quer",r:"Aceita contato",p:"Posso te chamar para falar sobre consultoria de treino?",d:"Você recebe suas sugestões do mesmo jeito se marcar não.",t:"um",o:["Sim, pode chamar","Não, só quero as sugestões"]},
 // mais precisão no gasto do dia, sem conta nem medida difícil
 {s:4,dep:"trab",lead:1,id:"trab4",r:"Trabalho",p:"Como é o seu dia de trabalho ou estudo?",t:"um",o:["Quase todo sentado(a)","Em pé, quase parado(a)","Andando boa parte do dia","Trabalho pesado"]},
 {s:2,dep:"dura",lead:1,id:"camMin",r:"Tempo de caminhada",p:"Quanto tempo dura cada caminhada?",t:"um",o:["Até 20 minutos","De 20 a 40 minutos","De 40 minutos a 1 hora","Mais de 1 hora"],se:a=>(a.camin||[]).length>0},
