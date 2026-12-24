@@ -11,6 +11,7 @@ Bibliotecas: three.js (MIT) e a fonte Saira Condensed (OFL).
 ## Como as sugestões são montadas
 
 - `plano.js`: as regras. Cada resposta do quiz vira uma decisão (calorias, proteína, refeições, dias de treino, alimentos, alertas de saúde).
+- `evolucao.js`: comparativo entre avaliações (peso, cintura, gordura e o que a pessoa contou).
 - `alimentos.js`: base de alimentos (Tabela TACO).
 - `pdf.js`: desenha o PDF do aluno e a ficha do personal.
 - `revisar.html`: abre pelo link do e-mail, permite ajustar e gerar de novo. As respostas ficam depois do `#` no link e não são enviadas a nenhum servidor.
