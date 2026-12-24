@@ -57,5 +57,5 @@ function doPost(e) {
     var anexos = (volta && cod.indexOf("-") < 0 ? [] : d.arquivos || []).slice(0, 2).map(function (a) { return Utilities.newBlob(Utilities.base64Decode(a[1]), "application/pdf", String(a[0]).slice(0, 120)); });
     MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: (volta ? "Reavaliação: " : "Nova avaliação: ") + String(d.nome).slice(0, 80), htmlBody: html, attachments: anexos, name: "Quiz Luis Gomes Personal" });
     return saida({ ok: true });
-  } catch (erro) { return saida({ ok: false }); }
+  } catch (erro) { console.error(erro); return saida({ ok: false }); }
 }
